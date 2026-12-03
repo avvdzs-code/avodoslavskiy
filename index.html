@@ -1,0 +1,3068 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avodoslavskiy — Ежедневник, Финансы, Копилка и Смены</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #070b14;
+            --bg-surface: #0e1424;
+            --bg-elevated: #151d33;
+            --bg-hover: #1c2742;
+            --text-main: #e6ecf5;
+            --text-muted: #8b9bb4;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-soft: rgba(59, 130, 246, 0.16);
+            --accent-contrast: #ffffff;
+            --border-subtle: rgba(148, 163, 184, 0.12);
+            --app-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --app-scale: 1;
+        }
+
+        html {
+            font-size: calc(16px * var(--app-scale, 1));
+        }
+
+        body {
+            font-family: var(--app-font);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-shell {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .app-surface {
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            border-radius: 10px;
+            border: none;
+        }
+
+        .app-surface-elevated {
+            background-color: var(--bg-elevated);
+            color: var(--text-main);
+            border-radius: 8px;
+            border: none;
+        }
+
+        .app-surface-elevated {
+            background-color: var(--bg-elevated);
+            color: var(--text-main);
+            border-radius: 6px;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        .border-subtle {
+            border-color: var(--border-subtle);
+        }
+
+        .hover-chip:hover {
+            background-color: var(--bg-hover);
+            color: var(--text-main);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--accent-contrast);
+            border-radius: 8px;
+            border: none;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .nav-pill-active {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .task-check-box {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 1.5px solid var(--text-muted);
+            background-color: transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .task-check-box:hover {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+        }
+
+        .task-check-box.checked {
+            border-color: var(--accent);
+            background-color: var(--accent);
+            color: var(--accent-contrast);
+        }
+
+        .av-logo-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background-color: var(--bg-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 180px;
+            flex-shrink: 0;
+        }
+
+        .av-flip-inner {
+            position: relative;
+            width: 18px;
+            height: 18px;
+            transform-style: preserve-3d;
+            animation: avFlipLoop 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .av-flip-face {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .av-flip-face.back {
+            transform: rotateX(180deg);
+        }
+
+        @keyframes avFlipLoop {
+            0%, 40% { transform: rotateX(0deg); }
+            50%, 90% { transform: rotateX(180deg); }
+            100% { transform: rotateX(360deg); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.25);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.4);
+        }
+    </style>
+</head>
+<body class="app-shell">
+    <header class="sticky top-0 z-30 app-surface border-b border-subtle px-3 sm:px-5 py-2.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button type="button" onclick="openHomeView()" class="flex items-center gap-2.5 text-left min-w-0 group" title="На главную">
+                    <span class="av-logo-badge" aria-hidden="true">
+                        <span class="av-flip-inner">
+                            <span class="av-flip-face">
+                                <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 20 12 4l7 16"/>
+                                    <path d="M7.8 14h8.4"/>
+                                </svg>
+                            </span>
+                            <span class="av-flip-face back">
+                                <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 4l7 16 7-16"/>
+                                </svg>
+                            </span>
+                        </span>
+                    </span>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold tracking-tight truncate">Avodoslavskiy</div>
+                        <div class="text-[11px] text-muted hidden sm:block truncate">Ежедневник, смены, финансы и цели</div>
+                    </div>
+                </button>
+
+                <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 ml-3"></nav>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div class="relative hidden md:block">
+                    <input id="global-search-input" type="text" oninput="onGlobalSearchInput(this.value)" placeholder="Поиск (/)"
+                        class="w-40 xl:w-52 px-2.5 py-1.5 text-xs rounded-md app-surface-elevated text-main placeholder:text-muted outline-none focus:ring-1 focus:ring-blue-500">
+                    <button id="global-search-clear" type="button" onclick="clearGlobalSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-muted hover:text-main">✕</button>
+                    <div id="global-search-dropdown" class="hidden absolute right-0 mt-1.5 w-80 max-h-96 overflow-y-auto app-surface-elevated shadow-xl p-2 z-50"></div>
+                </div>
+
+                <select id="header-currency-select" onchange="changeCurrency(this.value)" aria-label="Валюта"
+                    class="px-2 py-1.5 text-xs font-semibold rounded-md app-surface-elevated text-main outline-none cursor-pointer">
+                    <option value="₽">₽</option>
+                    <option value="$">$</option>
+                    <option value="€">€</option>
+                </select>
+
+                <div class="relative">
+                    <button id="bell-btn" type="button" onclick="toggleNotificationsDropdown(event)" title="Уведомления"
+                        class="relative p-2 rounded-md app-surface-elevated hover-chip text-xs flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                        </svg>
+                        <span id="notif-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-blue-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                    </button>
+
+                    <div id="notifications-dropdown" class="hidden fixed sm:absolute right-2 sm:right-0 mt-2 w-[calc(100vw-16px)] sm:w-80 max-h-[420px] overflow-y-auto app-surface-elevated shadow-2xl p-3 z-50">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
+                            <span class="text-xs font-bold uppercase tracking-wider">Уведомления</span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="markAllNotificationsRead()" class="text-[11px] text-blue-400 hover:underline">Прочитать все</button>
+                                <button type="button" onclick="closeNotificationsDropdown()" class="text-xs text-muted hover:text-main">✕</button>
+                            </div>
+                        </div>
+                        <div id="notifications-list" class="space-y-1.5 text-xs"></div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="cycleThemeQuick()" title="Сменить тему"
+                    class="p-2 rounded-md app-surface-elevated hover-chip text-xs flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                </button>
+
+                <button type="button" onclick="openSettingsModal()" title="Настройки"
+                    class="p-2 rounded-md app-surface-elevated hover-chip text-xs flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="app-main" class="max-w-7xl mx-auto px-3 sm:px-5 pt-4 pb-24 lg:pb-10"></main>
+
+    <button type="button" onclick="openQuickAddModal()" title="Добавить запись"
+        class="hidden lg:flex fixed bottom-6 right-6 z-30 w-12 h-12 rounded-md btn-accent shadow-lg items-center justify-center text-xl font-bold">
+        +
+    </button>
+
+    <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 app-surface border-t border-subtle px-2 py-1.5 flex items-center justify-around gap-1"></nav>
+
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-50 bg-black/70" onclick="if(event.target===this)closeMobileDrawer()">
+        <div class="w-72 max-w-[85vw] h-full app-surface p-4 flex flex-col justify-between overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-subtle">
+                    <span class="text-sm font-bold">Разделы</span>
+                    <button type="button" onclick="closeMobileDrawer()" class="text-xs text-muted hover:text-main px-2 py-1">✕</button>
+                </div>
+                <div id="mobile-drawer-items" class="space-y-1"></div>
+            </div>
+            <button type="button" onclick="closeMobileDrawer(); openSettingsModal();" class="mt-4 w-full py-2 px-3 rounded-md app-surface-elevated hover-chip text-xs font-semibold text-left">
+                Настройки приложения
+            </button>
+        </div>
+    </div>
+
+    <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this)closeModal()">
+        <div id="modal-panel" class="w-full sm:max-w-xl max-h-[92vh] app-surface shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-4 py-3 border-b border-subtle flex items-center justify-between shrink-0">
+                <h3 id="modal-title" class="text-sm font-bold">Окно</h3>
+                <button type="button" onclick="closeModal()" class="text-xs text-muted hover:text-main px-2 py-1">✕</button>
+            </div>
+            <div id="modal-body" class="p-4 overflow-y-auto space-y-3 text-xs flex-1"></div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this)closeSettingsModal()">
+        <div class="w-full sm:max-w-xl max-h-[92vh] app-surface shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-4 py-3 border-b border-subtle flex items-center justify-between shrink-0">
+                <h3 class="text-sm font-bold">Настройки</h3>
+                <button type="button" onclick="closeSettingsModal()" class="text-xs text-muted hover:text-main px-2 py-1">✕</button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-5 text-xs flex-1">
+                <div class="space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-muted">Тема оформления</div>
+                    <div id="settings-themes-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-muted">Шрифт интерфейса</div>
+                    <div id="settings-fonts-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-muted">Главная страница при открытии</div>
+                    <div id="settings-home-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Нижняя панель на телефоне (выберите 3 кнопки)</span>
+                        <span id="mobile-tabs-count" class="text-[11px] font-semibold text-blue-400">3 / 3</span>
+                    </div>
+                    <div id="settings-mobile-tabs-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3 app-surface-elevated space-y-2">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-muted">Масштаб текста</div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="changeScale(-0.05)" class="px-2.5 py-1 rounded app-surface hover-chip font-bold">A-</button>
+                            <span id="settings-scale-label" class="font-semibold">100%</span>
+                            <button type="button" onclick="changeScale(0.05)" class="px-2.5 py-1 rounded app-surface hover-chip font-bold">A+</button>
+                        </div>
+                    </div>
+
+                    <div class="p-3 app-surface-elevated space-y-2">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-muted">Демо-данные</div>
+                        <div class="flex items-center gap-2">
+                            <button id="btn-demo-on" type="button" onclick="setDemoMode(true)" class="px-3 py-1.5 rounded font-semibold">Вкл</button>
+                            <button id="btn-demo-off" type="button" onclick="setDemoMode(false)" class="px-3 py-1.5 rounded font-semibold">Выкл (Чистый лист)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-muted">Резервное копирование (JSON)</div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="exportBackupJson()" class="px-3.5 py-2 btn-accent text-xs font-semibold">Скачать копию данных</button>
+                        <label class="px-3.5 py-2 rounded-md app-surface-elevated hover-chip text-xs font-semibold cursor-pointer">
+                            Восстановить из файла
+                            <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-4 py-3 border-t border-subtle flex justify-end shrink-0">
+                <button type="button" onclick="confirmAndCloseSettings()" class="px-5 py-1.5 btn-accent text-xs font-bold">ОК</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="hidden fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-md app-surface-elevated shadow-xl text-xs font-semibold"></div>
+
+    <script>
+        const STORAGE_KEY = 'avodoslavskiy_workspace_state_v3';
+
+        const NAV_ITEMS = [
+            { id: 'overview', label: 'Обзор' },
+            { id: 'calendar', label: 'Календарь' },
+            { id: 'shifts', label: 'Смены' },
+            { id: 'plans', label: 'Планы' },
+            { id: 'inbox', label: 'Задачи' },
+            { id: 'projects', label: 'Проекты' },
+            { id: 'finance', label: 'Финансы' },
+            { id: 'piggy', label: 'Копилка' }
+        ];
+
+        const THEMES = [
+            { id: 'midnight-indigo', name: 'Midnight Indigo', mode: 'dark', bgMain: '#070b14', bgSurface: '#0e1424', bgElevated: '#151d33', bgHover: '#1c2742', textMain: '#e6ecf5', textMuted: '#8b9bb4', accent: '#3b82f6', accentHover: '#2563eb', accentSoft: 'rgba(59, 130, 246, 0.16)', accentContrast: '#ffffff', border: '#1e293b' },
+            { id: 'obsidian-emerald', name: 'Obsidian Emerald', mode: 'dark', bgMain: '#060d0b', bgSurface: '#0c1815', bgElevated: '#13241f', bgHover: '#193029', textMain: '#e4f2ed', textMuted: '#85a69c', accent: '#10b981', accentHover: '#059669', accentSoft: 'rgba(16, 185, 129, 0.16)', accentContrast: '#ffffff', border: '#1b332c' },
+            { id: 'royal-amethyst', name: 'Royal Amethyst', mode: 'dark', bgMain: '#0b0814', bgSurface: '#140f24', bgElevated: '#1d1633', bgHover: '#261d42', textMain: '#ede8f7', textMuted: '#9c92b8', accent: '#8b5cf6', accentHover: '#7c3aed', accentSoft: 'rgba(139, 92, 246, 0.16)', accentContrast: '#ffffff', border: '#2a2147' },
+            { id: 'graphite-amber', name: 'Graphite Amber', mode: 'dark', bgMain: '#0d0b08', bgSurface: '#171410', bgElevated: '#221d17', bgHover: '#2d261e', textMain: '#f2ece4', textMuted: '#aba090', accent: '#f59e0b', accentHover: '#d97706', accentSoft: 'rgba(245, 158, 11, 0.16)', accentContrast: '#ffffff', border: '#332b22' },
+            { id: 'daylight-slate', name: 'Daylight Slate', mode: 'light', bgMain: '#f1f5f9', bgSurface: '#ffffff', bgElevated: '#f8fafc', bgHover: '#e2e8f0', textMain: '#0f172a', textMuted: '#64748b', accent: '#2563eb', accentHover: '#1d4ed8', accentSoft: 'rgba(37, 99, 235, 0.12)', accentContrast: '#ffffff', border: '#cbd5e1' }
+        ];
+
+        const FONTS = [
+            { id: 'ibm-plex', label: 'IBM Plex Sans', stack: "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" },
+            { id: 'inter', label: 'Inter', stack: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" },
+            { id: 'roboto', label: 'Roboto', stack: "'Roboto', -apple-system, BlinkMacSystemFont, sans-serif" },
+            { id: 'montserrat', label: 'Montserrat', stack: "'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif" },
+            { id: 'jetbrains', label: 'JetBrains Mono', stack: "'JetBrains Mono', monospace" },
+            { id: 'system', label: 'Системный', stack: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }
+        ];
+
+        const STORAGE_PLACES = [
+            'Сбербанк',
+            'Т-Банк (Тинькофф)',
+            'ВТБ',
+            'Альфа-Банк',
+            'Наличные',
+            'Накопительный счёт',
+            'Вклад',
+            'Свой вариант'
+        ];
+
+        const EXPENSE_CATEGORIES = [
+            'Продукты',
+            'Транспорт и авто',
+            'Материалы и стройка',
+            'Жильё и связь',
+            'Здоровье и спорт',
+            'Кафе и отдых',
+            'Одежда и быт',
+            'Прочее'
+        ];
+
+        const INCOME_CATEGORIES = [
+            'Смены и объекты',
+            'Заказы клиентов',
+            'Подработка',
+            'Возврат и бонусы',
+            'Прочее'
+        ];
+
+        const PROJECT_COLORS = [
+            '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#ef4444', '#84cc16'
+        ];
+
+        function uid(prefix) {
+            return (prefix || 'id') + '_' + Math.random().toString(36).slice(2, 9) + '_' + Date.now().toString(36);
+        }
+
+        function escHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatDateISO(dateObj) {
+            var d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+            if (isNaN(d.getTime())) d = new Date();
+            var y = d.getFullYear();
+            var m = String(d.getMonth() + 1).padStart(2, '0');
+            var day = String(d.getDate()).padStart(2, '0');
+            return y + '-' + m + '-' + day;
+        }
+
+        function addDaysISO(isoStr, deltaDays) {
+            var parts = (isoStr || formatDateISO(new Date())).split('-');
+            var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + deltaDays);
+            return formatDateISO(d);
+        }
+
+        function formatRuDate(isoStr) {
+            if (!isoStr) return '';
+            var parts = isoStr.split('-');
+            if (parts.length !== 3) return isoStr;
+            var months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+            return Number(parts[2]) + ' ' + months[Number(parts[1]) - 1] + ' ' + parts[0];
+        }
+
+        function formatMoney(num, currency) {
+            var val = Number(num) || 0;
+            var sign = val < 0 ? '-' : '';
+            var absStr = Math.abs(Math.round(val)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            return sign + absStr + ' ' + (currency || (state && state.settings && state.settings.currency) || '₽');
+        }
+
+        function showToast(msg) {
+            var el = document.getElementById('toast-box');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(function() {
+                el.classList.add('hidden');
+            }, 2400);
+        }
+
+        function createEmptyWorkspaceState(keepSettings) {
+            var base = createDefaultState();
+            return {
+                activeView: keepSettings ? (keepSettings.homeView || 'overview') : 'overview',
+                selectedDate: formatDateISO(new Date()),
+                calendarCursor: formatDateISO(new Date()),
+                calendarViewMode: 'month',
+                shiftsSubView: 'list',
+                shiftsCalendarCursor: formatDateISO(new Date()),
+                shiftsSelectedDate: formatDateISO(new Date()),
+                financeTab: 'transactions',
+                financePeriod: 'month',
+                financeTypeFilter: 'all',
+                financeAccountFilter: 'all',
+                overviewFinanceDetail: null,
+                selectedProjectId: 'all',
+                collapsedFinanceBlocks: {},
+                budgetPreset: '50_30_20',
+                customBudgetIncome: 0,
+                settings: keepSettings ? Object.assign({}, base.settings, keepSettings, { demoMode: false }) : Object.assign({}, base.settings, { demoMode: false }),
+                projects: [],
+                tasks: [],
+                clients: [],
+                shifts: [],
+                accounts: [
+                    { id: 'acc_card', name: 'Банковская карта', type: 'card', initialBalance: 0 },
+                    { id: 'acc_cash', name: 'Наличные', type: 'cash', initialBalance: 0 },
+                    { id: 'acc_savings', name: 'Накопительный счёт', type: 'savings', initialBalance: 0 }
+                ],
+                transactions: [],
+                categoryBudgets: {},
+                debts: [],
+                goals: [],
+                notifications: [
+                    { id: 'n_clean', title: 'Чистый лист готов', desc: 'Добавьте первую задачу, смену или финансовую операцию.', read: false, time: 'Сегодня' }
+                ]
+            };
+        }
+
+        function createDefaultState() {
+            var today = new Date();
+            var todayISO = formatDateISO(today);
+            var thisMonthPrefix = todayISO.slice(0, 7);
+            var d1 = thisMonthPrefix + '-02';
+            var d2 = thisMonthPrefix + '-05';
+            var d3 = addDaysISO(todayISO, 2);
+            var d4 = addDaysISO(todayISO, 5);
+            var prevMonthDate = formatDateISO(new Date(today.getFullYear(), today.getMonth() - 1, 12));
+
+            return {
+                activeView: 'overview',
+                selectedDate: todayISO,
+                calendarCursor: todayISO,
+                calendarViewMode: 'month',
+                shiftsSubView: 'list',
+                shiftsCalendarCursor: todayISO,
+                shiftsSelectedDate: todayISO,
+                financeTab: 'transactions',
+                financePeriod: 'month',
+                financeTypeFilter: 'all',
+                financeAccountFilter: 'all',
+                overviewFinanceDetail: null,
+                selectedProjectId: 'all',
+                collapsedFinanceBlocks: {},
+                budgetPreset: '50_30_20',
+                customBudgetIncome: 0,
+                settings: {
+                    themeId: 'midnight-indigo',
+                    fontId: 'ibm-plex',
+                    homeView: 'overview',
+                    mobileBottomTabs: ['overview', 'calendar', 'shifts'],
+                    currency: '₽',
+                    scale: 1,
+                    demoMode: true
+                },
+                projects: [
+                    { id: 'proj_work', name: 'Ландшафт и объекты', color: '#10b981', parentId: null },
+                    { id: 'proj_sub_av', name: 'Андрей Валерьевич', color: '#f59e0b', parentId: 'proj_work' },
+                    { id: 'proj_sub_an', name: 'Александр Николаевич', color: '#3b82f6', parentId: 'proj_work' },
+                    { id: 'proj_brand', name: 'Vodoslavskiy', color: '#8b5cf6', parentId: null }
+                ],
+                tasks: [
+                    {
+                        id: 't_1',
+                        title: 'Проверить контур полива и давление',
+                        description: 'Осмотр форсунок, коллектора и автоматики перед запуском.',
+                        date: todayISO,
+                        time: '10:30',
+                        deadline: todayISO,
+                        repeat: 'none',
+                        place: 'Участок №1',
+                        priority: 'high',
+                        projectId: 'proj_sub_av',
+                        tags: ['объект', 'полив'],
+                        status: 'todo',
+                        checklist: [
+                            { id: 'c_1', text: 'Проверить давление в системе', done: true },
+                            { id: 'c_2', text: 'Настроить таймер контроллера', done: false }
+                        ],
+                        subtasks: [
+                            { id: 'st_1', text: 'Фотоотчёт для заказчика', done: false }
+                        ],
+                        comments: [
+                            { id: 'cm_1', text: 'Договорились на утро до жары', time: 'Вчера' }
+                        ],
+                        attachments: []
+                    },
+                    {
+                        id: 't_2',
+                        title: 'Согласовать смету на материалы',
+                        description: 'Фитинги, труба ПНД и доставка.',
+                        date: d1,
+                        time: '14:00',
+                        deadline: d2,
+                        repeat: 'none',
+                        place: '',
+                        priority: 'medium',
+                        projectId: 'proj_sub_an',
+                        tags: ['смета'],
+                        status: 'done',
+                        checklist: [],
+                        subtasks: [],
+                        comments: [],
+                        attachments: []
+                    },
+                    {
+                        id: 't_3',
+                        title: 'Сверить баланс счетов и накопления',
+                        description: 'Проверить переводы между картой и копилкой.',
+                        date: d3,
+                        time: '18:00',
+                        deadline: d4,
+                        repeat: 'weekly',
+                        place: '',
+                        priority: 'medium',
+                        projectId: 'proj_brand',
+                        tags: ['финансы'],
+                        status: 'todo',
+                        checklist: [],
+                        subtasks: [],
+                        comments: [],
+                        attachments: []
+                    }
+                ],
+                clients: [
+                    { id: 'cl_1', name: 'Андрей Валерьевич', rate: 7500, rateType: 'shift', color: '#f59e0b', phone: '+7 (900) 111-22-33', note: 'Постоянный заказчик' },
+                    { id: 'cl_2', name: 'Александр Николаевич', rate: 8200, rateType: 'shift', color: '#3b82f6', phone: '+7 (900) 444-55-66', note: 'Монтаж и обслуживание' }
+                ],
+                shifts: [
+                    { id: 'sh_1', clientId: 'cl_1', date: todayISO, startTime: '09:00', endTime: '17:00', amount: 7500, status: 'done', note: 'Работы на участке' },
+                    { id: 'sh_2', clientId: 'cl_2', date: d3, startTime: '10:00', endTime: '16:00', amount: 8200, status: 'planned', note: 'Плановый выезд' }
+                ],
+                accounts: [
+                    { id: 'acc_card', name: 'Банковская карта', type: 'card', initialBalance: 42000 },
+                    { id: 'acc_cash', name: 'Наличные', type: 'cash', initialBalance: 14500 },
+                    { id: 'acc_savings', name: 'Накопительный счёт', type: 'savings', initialBalance: 65000 }
+                ],
+                transactions: [
+                    { id: 'tr_1', type: 'income', amount: 65000, category: 'Смены и объекты', accountId: 'acc_card', date: todayISO, note: 'Оплата по проекту и сменам' },
+                    { id: 'tr_2', type: 'income', amount: 35000, category: 'Заказы клиентов', accountId: 'acc_card', date: d1, note: 'Аванс за монтаж' },
+                    { id: 'tr_3', type: 'expense', amount: 4200, category: 'Продукты', accountId: 'acc_card', date: todayISO, note: 'Закупка продуктов на неделю' },
+                    { id: 'tr_4', type: 'expense', amount: 1900, category: 'Транспорт и авто', accountId: 'acc_cash', date: d1, note: 'Топливо в дорогу' },
+                    { id: 'tr_5', type: 'expense', amount: 1200, category: 'Жильё и связь', accountId: 'acc_card', date: d2, note: 'Интернет и связь' },
+                    { id: 'tr_6', type: 'transfer', amount: 15000, category: 'Перевод между счетами', accountId: 'acc_card', toAccountId: 'acc_savings', date: todayISO, note: 'Отложено в резерв' },
+                    { id: 'tr_7', type: 'income', amount: 48000, category: 'Смены и объекты', accountId: 'acc_card', date: prevMonthDate, note: 'Итог прошлого месяца' },
+                    { id: 'tr_8', type: 'expense', amount: 21500, category: 'Материалы и стройка', accountId: 'acc_card', date: prevMonthDate, note: 'Расходники прошлого месяца' }
+                ],
+                categoryBudgets: {
+                    'Продукты': 18000,
+                    'Транспорт и авто': 10000,
+                    'Материалы и стройка': 25000,
+                    'Кафе и отдых': 8000
+                },
+                debts: [
+                    { id: 'db_1', direction: 'owed_to_me', person: 'Сергей К.', amount: 12000, date: todayISO, note: 'За инструмент', closed: false },
+                    { id: 'db_2', direction: 'i_owe', person: 'Поставщик ПНД', amount: 6500, date: d4, note: 'Остаток по счёту', closed: false }
+                ],
+                goals: [
+                    {
+                        id: 'g_1',
+                        title: 'Резервный фонд оборудования',
+                        targetAmount: 180000,
+                        currentAmount: 52500,
+                        storagePlace: 'Т-Банк (Тинькофф)',
+                        photoData: '',
+                        deadline: today.getFullYear() + '-12-28',
+                        note: 'Обновление инструмента и техники'
+                    },
+                    {
+                        id: 'g_2',
+                        title: 'Отпуск и восстановление',
+                        targetAmount: 90000,
+                        currentAmount: 20000,
+                        storagePlace: 'Накопительный счёт',
+                        photoData: '',
+                        deadline: (today.getFullYear() + 1) + '-06-15',
+                        note: 'Поездка на море'
+                    }
+                ],
+                notifications: [
+                    { id: 'n_1', title: 'Смена сегодня в 09:00', desc: 'Андрей Валерьевич — 7 500 ₽', read: false, time: 'Сегодня' },
+                    { id: 'n_2', title: 'Задача на сегодня', desc: 'Проверить контур полива и давление', read: false, time: 'Сегодня' }
+                ]
+            };
+        }
+
+        function loadState() {
+            try {
+                var raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return createDefaultState();
+                var parsed = JSON.parse(raw);
+                var def = createDefaultState();
+                var mergedSettings = Object.assign({}, def.settings, parsed.settings || {});
+                if (!Array.isArray(mergedSettings.mobileBottomTabs) || mergedSettings.mobileBottomTabs.length !== 3) {
+                    mergedSettings.mobileBottomTabs = ['overview', 'calendar', 'shifts'];
+                }
+                return Object.assign({}, def, parsed, {
+                    settings: mergedSettings,
+                    activeView: parsed.activeView || mergedSettings.homeView || 'overview'
+                });
+            } catch (e) {
+                return createDefaultState();
+            }
+        }
+
+        function saveState(rerender) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                showToast('Не удалось сохранить данные (превышен лимит памяти)');
+            }
+            if (rerender !== false) {
+                renderAll();
+            }
+        }
+
+        var state = loadState();
+
+        function applyThemeAndFont() {
+            var theme = THEMES.find(function(t) { return t.id === state.settings.themeId; }) || THEMES[0];
+            var font = FONTS.find(function(f) { return f.id === state.settings.fontId; }) || FONTS[0];
+            var root = document.documentElement;
+            root.style.setProperty('--bg-main', theme.bgMain);
+            root.style.setProperty('--bg-surface', theme.bgSurface);
+            root.style.setProperty('--bg-elevated', theme.bgElevated);
+            root.style.setProperty('--bg-hover', theme.bgHover);
+            root.style.setProperty('--text-main', theme.textMain);
+            root.style.setProperty('--text-muted', theme.textMuted);
+            root.style.setProperty('--accent', theme.accent);
+            root.style.setProperty('--accent-hover', theme.accentHover);
+            root.style.setProperty('--accent-soft', theme.accentSoft);
+            root.style.setProperty('--accent-contrast', theme.accentContrast);
+            root.style.setProperty('--border-subtle', theme.border);
+            root.style.setProperty('--app-font', font.stack);
+            root.style.setProperty('--app-scale', String(state.settings.scale || 1));
+
+            var currSelect = document.getElementById('header-currency-select');
+            if (currSelect) currSelect.value = state.settings.currency || '₽';
+        }
+
+        window.cycleThemeQuick = function() {
+            var idx = THEMES.findIndex(function(t) { return t.id === state.settings.themeId; });
+            var next = THEMES[(idx + 1) % THEMES.length];
+            state.settings.themeId = next.id;
+            applyThemeAndFont();
+            saveState(true);
+            showToast('Тема: ' + next.name);
+        };
+
+        window.changeCurrency = function(val) {
+            state.settings.currency = val || '₽';
+            saveState(true);
+        };
+
+        window.openHomeView = function() {
+            state.activeView = state.settings.homeView || 'overview';
+            saveState(true);
+        };
+
+        window.setActiveView = function(viewId) {
+            state.activeView = viewId;
+            state.overviewFinanceDetail = null;
+            closeMobileDrawer();
+            saveState(true);
+        };
+
+        function renderNavigation() {
+            var desktopNav = document.getElementById('desktop-nav');
+            if (desktopNav) {
+                desktopNav.innerHTML = NAV_ITEMS.map(function(item) {
+                    var active = state.activeView === item.id;
+                    return '<button type="button" onclick="setActiveView(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-md text-xs transition-colors ' +
+                        (active ? 'nav-pill-active' : 'text-muted hover-chip') + '">' + escHtml(item.label) + '</button>';
+                }).join('');
+            }
+
+            var bottomNav = document.getElementById('mobile-bottom-nav');
+            if (bottomNav) {
+                var chosenIds = Array.isArray(state.settings.mobileBottomTabs) && state.settings.mobileBottomTabs.length === 3
+                    ? state.settings.mobileBottomTabs
+                    : ['overview', 'calendar', 'shifts'];
+
+                var menuBtn = '<button type="button" onclick="openMobileDrawer()" class="flex-1 py-1.5 px-1 rounded text-[11px] font-medium text-muted hover-chip flex flex-col items-center gap-0.5">' +
+                    '<span class="text-sm leading-none">☰</span><span>Меню</span></button>';
+
+                var tabBtns = chosenIds.map(function(id) {
+                    var nav = NAV_ITEMS.find(function(n) { return n.id === id; }) || NAV_ITEMS[0];
+                    var active = state.activeView === nav.id;
+                    return '<button type="button" onclick="setActiveView(\'' + nav.id + '\')" class="flex-1 py-1.5 px-1 rounded text-[11px] flex flex-col items-center gap-0.5 truncate ' +
+                        (active ? 'nav-pill-active' : 'text-muted hover-chip') + '">' +
+                        '<span class="truncate max-w-full">' + escHtml(nav.label) + '</span></button>';
+                }).join('');
+
+                var plusBtn = '<button type="button" onclick="openQuickAddModal()" class="flex-1 py-1.5 px-1 rounded text-[11px] font-bold btn-accent flex flex-col items-center gap-0.5">' +
+                    '<span class="text-sm leading-none">+</span><span>Создать</span></button>';
+
+                bottomNav.innerHTML = menuBtn + tabBtns + plusBtn;
+            }
+
+            var drawerItems = document.getElementById('mobile-drawer-items');
+            if (drawerItems) {
+                drawerItems.innerHTML = NAV_ITEMS.map(function(item) {
+                    var active = state.activeView === item.id;
+                    return '<button type="button" onclick="setActiveView(\'' + item.id + '\')" class="w-full px-3 py-2.5 rounded-md text-xs text-left flex items-center justify-between ' +
+                        (active ? 'nav-pill-active' : 'hover-chip') + '"><span>' + escHtml(item.label) + '</span></button>';
+                }).join('');
+            }
+
+            renderNotificationsBadge();
+        }
+
+        window.openMobileDrawer = function() {
+            var d = document.getElementById('mobile-drawer');
+            if (d) d.classList.remove('hidden');
+        };
+
+        window.closeMobileDrawer = function() {
+            var d = document.getElementById('mobile-drawer');
+            if (d) d.classList.add('hidden');
+        };
+
+        function renderNotificationsBadge() {
+            var unread = (state.notifications || []).filter(function(n) { return !n.read; }).length;
+            var badge = document.getElementById('notif-badge');
+            if (badge) {
+                if (unread > 0) {
+                    badge.textContent = String(unread);
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+        }
+
+        function renderNotificationsList() {
+            var list = document.getElementById('notifications-list');
+            if (!list) return;
+            var items = state.notifications || [];
+            if (!items.length) {
+                list.innerHTML = '<div class="py-4 text-center text-muted">Уведомлений пока нет</div>';
+                return;
+            }
+            list.innerHTML = items.map(function(n) {
+                return '<div onclick="toggleNotificationRead(\'' + n.id + '\')" class="p-2 rounded app-surface hover-chip cursor-pointer ' + (n.read ? 'opacity-65' : '') + '">' +
+                    '<div class="flex items-center justify-between gap-2">' +
+                    '<span class="font-semibold">' + escHtml(n.title) + '</span>' +
+                    '<span class="text-[10px] text-muted shrink-0">' + escHtml(n.time || '') + '</span>' +
+                    '</div>' +
+                    '<div class="text-[11px] text-muted mt-0.5">' + escHtml(n.desc || '') + '</div>' +
+                    '</div>';
+            }).join('');
+        }
+
+        window.toggleNotificationsDropdown = function(ev) {
+            if (ev) ev.stopPropagation();
+            var dd = document.getElementById('notifications-dropdown');
+            if (!dd) return;
+            var isHidden = dd.classList.contains('hidden');
+            closeGlobalSearchDropdown();
+            if (isHidden) {
+                renderNotificationsList();
+                dd.classList.remove('hidden');
+            } else {
+                dd.classList.add('hidden');
+            }
+        };
+
+        window.closeNotificationsDropdown = function() {
+            var dd = document.getElementById('notifications-dropdown');
+            if (dd) dd.classList.add('hidden');
+        };
+
+        window.toggleNotificationRead = function(id) {
+            state.notifications = (state.notifications || []).map(function(n) {
+                if (n.id === id) return Object.assign({}, n, { read: !n.read });
+                return n;
+            });
+            saveState(false);
+            renderNotificationsBadge();
+            renderNotificationsList();
+        };
+
+        window.markAllNotificationsRead = function() {
+            state.notifications = (state.notifications || []).map(function(n) {
+                return Object.assign({}, n, { read: true });
+            });
+            saveState(false);
+            renderNotificationsBadge();
+            renderNotificationsList();
+        };
+
+        window.onGlobalSearchInput = function(query) {
+            var q = (query || '').trim().toLowerCase();
+            var clearBtn = document.getElementById('global-search-clear');
+            var dd = document.getElementById('global-search-dropdown');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+            if (!dd) return;
+            if (!q) {
+                dd.classList.add('hidden');
+                dd.innerHTML = '';
+                return;
+            }
+
+            var results = [];
+            (state.tasks || []).forEach(function(t) {
+                if ((t.title || '').toLowerCase().indexOf(q) !== -1 || (t.description || '').toLowerCase().indexOf(q) !== -1) {
+                    results.push({ type: 'Задача', title: t.title, sub: formatRuDate(t.date), action: "openTaskModal('" + t.id + "')" });
+                }
+            });
+            (state.projects || []).forEach(function(p) {
+                if ((p.name || '').toLowerCase().indexOf(q) !== -1) {
+                    results.push({ type: 'Проект', title: p.name, sub: 'Открыть раздел', action: "selectProjectFilter('" + p.id + "')" });
+                }
+            });
+            (state.shifts || []).forEach(function(s) {
+                var cl = getClientById(s.clientId);
+                var label = cl ? cl.name : 'Смена';
+                if (label.toLowerCase().indexOf(q) !== -1 || (s.note || '').toLowerCase().indexOf(q) !== -1) {
+                    results.push({ type: 'Смена', title: label + ' · ' + formatMoney(s.amount), sub: formatRuDate(s.date), action: "setActiveView('shifts')" });
+                }
+            });
+            (state.transactions || []).forEach(function(tr) {
+                if ((tr.category || '').toLowerCase().indexOf(q) !== -1 || (tr.note || '').toLowerCase().indexOf(q) !== -1) {
+                    results.push({ type: 'Финансы', title: (tr.note || tr.category) + ' · ' + formatMoney(tr.amount), sub: formatRuDate(tr.date), action: "setActiveView('finance')" });
+                }
+            });
+            (state.goals || []).forEach(function(g) {
+                if ((g.title || '').toLowerCase().indexOf(q) !== -1 || (g.storagePlace || '').toLowerCase().indexOf(q) !== -1) {
+                    results.push({ type: 'Копилка', title: g.title, sub: formatMoney(g.currentAmount) + ' / ' + formatMoney(g.targetAmount), action: "setActiveView('piggy')" });
+                }
+            });
+
+            if (!results.length) {
+                dd.innerHTML = '<div class="py-3 text-center text-muted text-xs">Ничего не найдено</div>';
+            } else {
+                dd.innerHTML = results.slice(0, 12).map(function(r) {
+                    return '<button type="button" onclick="clearGlobalSearch(); ' + r.action + '" class="w-full text-left p-2 rounded app-surface hover-chip flex items-center justify-between gap-2">' +
+                        '<div class="min-w-0"><div class="text-xs font-semibold truncate">' + escHtml(r.title) + '</div><div class="text-[10px] text-muted">' + escHtml(r.sub) + '</div></div>' +
+                        '<span class="text-[10px] px-1.5 py-0.5 rounded app-surface-elevated text-muted shrink-0">' + escHtml(r.type) + '</span>' +
+                        '</button>';
+                }).join('');
+            }
+            dd.classList.remove('hidden');
+        };
+
+        window.clearGlobalSearch = function() {
+            var inp = document.getElementById('global-search-input');
+            if (inp) inp.value = '';
+            var clr = document.getElementById('global-search-clear');
+            if (clr) clr.classList.add('hidden');
+            closeGlobalSearchDropdown();
+        };
+
+        function closeGlobalSearchDropdown() {
+            var dd = document.getElementById('global-search-dropdown');
+            if (dd) dd.classList.add('hidden');
+        }
+
+        window.openSettingsModal = function() {
+            var tGrid = document.getElementById('settings-themes-grid');
+            if (tGrid) {
+                tGrid.innerHTML = THEMES.map(function(t) {
+                    var active = state.settings.themeId === t.id;
+                    return '<button type="button" onclick="selectThemeSetting(\'' + t.id + '\')" class="p-2.5 rounded text-left flex items-center gap-2 ' +
+                        (active ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">' +
+                        '<span class="w-3.5 h-3.5 rounded-sm shrink-0" style="background:' + t.accent + '"></span>' +
+                        '<span class="truncate font-medium">' + escHtml(t.name) + '</span></button>';
+                }).join('');
+            }
+
+            var fGrid = document.getElementById('settings-fonts-grid');
+            if (fGrid) {
+                fGrid.innerHTML = FONTS.map(function(f) {
+                    var active = state.settings.fontId === f.id;
+                    return '<button type="button" onclick="selectFontSetting(\'' + f.id + '\')" style="font-family:' + f.stack + '" class="p-2.5 rounded text-left truncate ' +
+                        (active ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">' + escHtml(f.label) + '</button>';
+                }).join('');
+            }
+
+            var hGrid = document.getElementById('settings-home-grid');
+            if (hGrid) {
+                hGrid.innerHTML = NAV_ITEMS.map(function(n) {
+                    var active = (state.settings.homeView || 'overview') === n.id;
+                    return '<button type="button" onclick="selectHomeViewSetting(\'' + n.id + '\')" class="p-2 rounded text-center truncate ' +
+                        (active ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">' + escHtml(n.label) + '</button>';
+                }).join('');
+            }
+
+            renderMobileTabsSettings();
+            updateScaleAndDemoButtons();
+
+            var modal = document.getElementById('settings-modal');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.closeSettingsModal = function() {
+            var modal = document.getElementById('settings-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.confirmAndCloseSettings = function() {
+            saveState(true);
+            closeSettingsModal();
+            showToast('Настройки сохранены');
+        };
+
+        window.selectThemeSetting = function(themeId) {
+            state.settings.themeId = themeId;
+            applyThemeAndFont();
+            saveState(false);
+            openSettingsModal();
+        };
+
+        window.selectFontSetting = function(fontId) {
+            state.settings.fontId = fontId;
+            applyThemeAndFont();
+            saveState(false);
+            openSettingsModal();
+        };
+
+        window.selectHomeViewSetting = function(viewId) {
+            state.settings.homeView = viewId;
+            saveState(false);
+            openSettingsModal();
+        };
+
+        function renderMobileTabsSettings() {
+            var mGrid = document.getElementById('settings-mobile-tabs-grid');
+            var countEl = document.getElementById('mobile-tabs-count');
+            var chosen = Array.isArray(state.settings.mobileBottomTabs) ? state.settings.mobileBottomTabs.slice() : ['overview', 'calendar', 'shifts'];
+            if (countEl) countEl.textContent = chosen.length + ' / 3';
+            if (!mGrid) return;
+
+            mGrid.innerHTML = NAV_ITEMS.map(function(n) {
+                var idx = chosen.indexOf(n.id);
+                var selected = idx !== -1;
+                return '<button type="button" onclick="toggleMobileBottomTab(\'' + n.id + '\')" class="p-2 rounded text-left flex items-center justify-between gap-1 ' +
+                    (selected ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">' +
+                    '<span class="truncate">' + escHtml(n.label) + '</span>' +
+                    (selected ? '<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-blue-500 text-white">' + (idx + 1) + '</span>' : '') +
+                    '</button>';
+            }).join('');
+        }
+
+        window.toggleMobileBottomTab = function(viewId) {
+            var chosen = Array.isArray(state.settings.mobileBottomTabs) ? state.settings.mobileBottomTabs.slice() : ['overview', 'calendar', 'shifts'];
+            var idx = chosen.indexOf(viewId);
+            if (idx !== -1) {
+                if (chosen.length <= 1) {
+                    showToast('Должна остаться хотя бы 1 кнопка');
+                    return;
+                }
+                chosen.splice(idx, 1);
+            } else {
+                if (chosen.length >= 3) {
+                    chosen.shift();
+                }
+                chosen.push(viewId);
+            }
+            state.settings.mobileBottomTabs = chosen;
+            saveState(false);
+            renderNavigation();
+            renderMobileTabsSettings();
+        };
+
+        window.changeScale = function(delta) {
+            var cur = Number(state.settings.scale || 1);
+            var next = Math.min(1.25, Math.max(0.85, Math.round((cur + delta) * 100) / 100));
+            state.settings.scale = next;
+            applyThemeAndFont();
+            saveState(false);
+            updateScaleAndDemoButtons();
+        };
+
+        window.setDemoMode = function(enabled) {
+            var keep = Object.assign({}, state.settings, { demoMode: Boolean(enabled) });
+            if (enabled) {
+                var def = createDefaultState();
+                def.settings = Object.assign({}, def.settings, keep, { demoMode: true });
+                state = def;
+            } else {
+                state = createEmptyWorkspaceState(keep);
+            }
+            applyThemeAndFont();
+            saveState(true);
+            openSettingsModal();
+            showToast(enabled ? 'Демо-данные включены' : 'Включён чистый лист');
+        };
+
+        function updateScaleAndDemoButtons() {
+            var lbl = document.getElementById('settings-scale-label');
+            if (lbl) lbl.textContent = Math.round((state.settings.scale || 1) * 100) + '%';
+            var onBtn = document.getElementById('btn-demo-on');
+            var offBtn = document.getElementById('btn-demo-off');
+            var isDemo = state.settings.demoMode !== false;
+            if (onBtn) onBtn.className = 'px-3 py-1.5 rounded font-semibold ' + (isDemo ? 'nav-pill-active' : 'app-surface hover-chip');
+            if (offBtn) offBtn.className = 'px-3 py-1.5 rounded font-semibold ' + (!isDemo ? 'nav-pill-active' : 'app-surface hover-chip');
+        }
+
+        window.exportBackupJson = function() {
+            var blob = new Blob([JSON.stringify({ app: 'Avodoslavskiy', exportedAt: new Date().toISOString(), data: state }, null, 2)], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'avodoslavskiy-backup-' + formatDateISO(new Date()) + '.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Резервная копия скачана');
+        };
+
+        window.importBackupJson = function(ev) {
+            var file = ev && ev.target && ev.target.files && ev.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    var parsed = JSON.parse(e.target.result);
+                    var incoming = parsed && parsed.data ? parsed.data : parsed;
+                    var def = createDefaultState();
+                    state = Object.assign({}, def, incoming);
+                    state.settings = Object.assign({}, def.settings, (incoming && incoming.settings) || {});
+                    applyThemeAndFont();
+                    saveState(true);
+                    openSettingsModal();
+                    showToast('Данные восстановлены из файла');
+                } catch (err) {
+                    showToast('Ошибка чтения файла резервной копии');
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        function openModal(title, bodyHtml) {
+            var t = document.getElementById('modal-title');
+            var b = document.getElementById('modal-body');
+            var bd = document.getElementById('modal-backdrop');
+            if (t) t.textContent = title || 'Окно';
+            if (b) b.innerHTML = bodyHtml || '';
+            if (bd) bd.classList.remove('hidden');
+        }
+
+        window.closeModal = function() {
+            var bd = document.getElementById('modal-backdrop');
+            if (bd) bd.classList.add('hidden');
+        };
+
+        window.openQuickAddModal = function() {
+            var html = '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' +
+                '<button type="button" onclick="closeModal(); openTaskModal(null, state.selectedDate);" class="p-3 app-surface-elevated hover-chip text-left font-semibold">Новая задача</button>' +
+                '<button type="button" onclick="closeModal(); openShiftModal(null, state.shiftsSelectedDate || state.selectedDate);" class="p-3 app-surface-elevated hover-chip text-left font-semibold">Новая смена</button>' +
+                '<button type="button" onclick="closeModal(); openTransactionModal(\'expense\');" class="p-3 app-surface-elevated hover-chip text-left font-semibold">Расход</button>' +
+                '<button type="button" onclick="closeModal(); openTransactionModal(\'income\');" class="p-3 app-surface-elevated hover-chip text-left font-semibold">Доход</button>' +
+                '<button type="button" onclick="closeModal(); openTransactionModal(\'transfer\');" class="p-3 app-surface-elevated hover-chip text-left font-semibold">Перевод</button>' +
+                '<button type="button" onclick="closeModal(); openGoalModal(null);" class="p-3 app-surface-elevated hover-chip text-left font-semibold">Цель в копилку</button>' +
+                '</div>';
+            openModal('Быстрое создание', html);
+        };
+
+        function getClientById(id) {
+            return (state.clients || []).find(function(c) { return c.id === id; }) || null;
+        }
+
+        function getProjectById(id) {
+            return (state.projects || []).find(function(p) { return p.id === id; }) || null;
+        }
+
+        function getAccountById(id) {
+            return (state.accounts || []).find(function(a) { return a.id === id; }) || null;
+        }
+
+        function getAccountBalance(acc) {
+            if (!acc) return 0;
+            var bal = Number(acc.initialBalance) || 0;
+            (state.transactions || []).forEach(function(tr) {
+                var amt = Number(tr.amount) || 0;
+                if (tr.type === 'income' && tr.accountId === acc.id) bal += amt;
+                if (tr.type === 'expense' && tr.accountId === acc.id) bal -= amt;
+                if (tr.type === 'transfer') {
+                    if (tr.accountId === acc.id) bal -= amt;
+                    if (tr.toAccountId === acc.id) bal += amt;
+                }
+            });
+            return bal;
+        }
+
+        function isTransactionInPeriod(tr, period) {
+            var d = tr.date || '';
+            var todayISO = formatDateISO(new Date());
+            if (period === 'today') return d === todayISO;
+            if (period === 'month') return d.slice(0, 7) === todayISO.slice(0, 7);
+            if (period === 'year') return d.slice(0, 4) === todayISO.slice(0, 4);
+            return true;
+        }
+
+        function computeFinanceTotals(period) {
+            var income = 0;
+            var expense = 0;
+            var filtered = (state.transactions || []).filter(function(tr) {
+                return (tr.type === 'income' || tr.type === 'expense') && isTransactionInPeriod(tr, period || state.financePeriod);
+            });
+            filtered.forEach(function(tr) {
+                if (tr.type === 'income') income += Number(tr.amount) || 0;
+                if (tr.type === 'expense') expense += Number(tr.amount) || 0;
+            });
+            return {
+                income: income,
+                expense: expense,
+                balance: income - expense,
+                items: filtered
+            };
+        }
+
+        var __taskEditorDraft = null;
+
+        function buildProjectSelectOptions(selectedProjectId) {
+            var roots = (state.projects || []).filter(function(p) { return !p.parentId; });
+            var html = '<option value="">Без проекта</option>';
+            roots.forEach(function(r) {
+                html += '<option value="' + escHtml(r.id) + '"' + (selectedProjectId === r.id ? ' selected' : '') + '>' + escHtml(r.name) + '</option>';
+                var subs = (state.projects || []).filter(function(sp) { return sp.parentId === r.id; });
+                subs.forEach(function(s) {
+                    html += '<option value="' + escHtml(s.id) + '"' + (selectedProjectId === s.id ? ' selected' : '') + '>↳ ' + escHtml(s.name) + '</option>';
+                });
+            });
+            return html;
+        }
+
+        window.openTaskModal = function(taskId, presetDate) {
+            var existing = taskId ? (state.tasks || []).find(function(t) { return t.id === taskId; }) : null;
+            __taskEditorDraft = existing
+                ? JSON.parse(JSON.stringify(existing))
+                : {
+                    id: '',
+                    title: '',
+                    description: '',
+                    date: presetDate || state.selectedDate || formatDateISO(new Date()),
+                    time: '',
+                    deadline: '',
+                    repeat: 'none',
+                    place: '',
+                    priority: 'medium',
+                    projectId: state.selectedProjectId && state.selectedProjectId !== 'all' ? state.selectedProjectId : '',
+                    tags: [],
+                    status: 'todo',
+                    checklist: [],
+                    subtasks: [],
+                    comments: [],
+                    attachments: []
+                };
+
+            var d = __taskEditorDraft;
+            var bodyHtml =
+                '<div class="space-y-3">' +
+                '<div>' +
+                '<label class="block text-[11px] font-semibold text-muted mb-1">Название задачи</label>' +
+                '<input id="tm-title" type="text" value="' + escHtml(d.title) + '" placeholder="Введите название задачи..." class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none">' +
+                '</div>' +
+
+                '<div>' +
+                '<label class="block text-[11px] font-semibold text-muted mb-1">Описание задачи</label>' +
+                '<textarea id="tm-desc" rows="2" placeholder="Введите описание задачи..." class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none">' + escHtml(d.description) + '</textarea>' +
+                '</div>' +
+
+                '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Дата</label><input id="tm-date" type="date" value="' + escHtml(d.date) + '" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Напомнить (время)</label><input id="tm-time" type="time" value="' + escHtml(d.time) + '" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Крайний срок</label><input id="tm-deadline" type="date" value="' + escHtml(d.deadline) + '" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '</div>' +
+
+                '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Проект / Подпроект</label><select id="tm-project" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none">' + buildProjectSelectOptions(d.projectId) + '</select></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Приоритет</label><select id="tm-priority" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none">' +
+                '<option value="low"' + (d.priority === 'low' ? ' selected' : '') + '>Низкий приоритет</option>' +
+                '<option value="medium"' + (d.priority === 'medium' ? ' selected' : '') + '>Средний приоритет</option>' +
+                '<option value="high"' + (d.priority === 'high' ? ' selected' : '') + '>Высокий приоритет</option>' +
+                '</select></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Повторять</label><select id="tm-repeat" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none">' +
+                '<option value="none"' + (d.repeat === 'none' ? ' selected' : '') + '>Не повторять</option>' +
+                '<option value="daily"' + (d.repeat === 'daily' ? ' selected' : '') + '>Ежедневно</option>' +
+                '<option value="weekdays"' + (d.repeat === 'weekdays' ? ' selected' : '') + '>По будням</option>' +
+                '<option value="weekly"' + (d.repeat === 'weekly' ? ' selected' : '') + '>Еженедельно</option>' +
+                '<option value="monthly"' + (d.repeat === 'monthly' ? ' selected' : '') + '>Ежемесячно</option>' +
+                '</select></div>' +
+                '</div>' +
+
+                '<div>' +
+                '<label class="block text-[11px] text-muted mb-1">Место</label>' +
+                '<input id="tm-place" type="text" value="' + escHtml(d.place) + '" placeholder="Адрес или место проведения..." class="w-full px-3 py-1.5 rounded app-surface-elevated text-xs outline-none">' +
+                '</div>' +
+
+                '<div class="p-3 app-surface-elevated space-y-2">' +
+                '<div class="flex items-center justify-between"><span class="text-[11px] font-bold">Теги</span></div>' +
+                '<div class="flex gap-2">' +
+                '<input id="tm-tag-input" type="text" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addTaskDraftTag();}" placeholder="Новый тег..." class="flex-1 px-2.5 py-1 rounded app-surface text-xs outline-none">' +
+                '<button type="button" onclick="addTaskDraftTag()" class="px-3 py-1 rounded btn-accent text-xs font-bold">+</button>' +
+                '</div>' +
+                '<div id="tm-tags-list" class="flex flex-wrap gap-1.5"></div>' +
+                '</div>' +
+
+                '<div class="p-3 app-surface-elevated space-y-2">' +
+                '<div class="flex items-center justify-between"><span class="text-[11px] font-bold">Чек-лист</span></div>' +
+                '<div class="flex gap-2">' +
+                '<input id="tm-check-input" type="text" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addTaskDraftCheck();}" placeholder="Пункт чек-листа..." class="flex-1 px-2.5 py-1 rounded app-surface text-xs outline-none">' +
+                '<button type="button" onclick="addTaskDraftCheck()" class="px-3 py-1 rounded btn-accent text-xs font-bold">+</button>' +
+                '</div>' +
+                '<div id="tm-checklist-list" class="space-y-1"></div>' +
+                '</div>' +
+
+                '<div class="p-3 app-surface-elevated space-y-2">' +
+                '<div class="flex items-center justify-between"><span class="text-[11px] font-bold">Подзадачи</span></div>' +
+                '<div class="flex gap-2">' +
+                '<input id="tm-subtask-input" type="text" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addTaskDraftSubtask();}" placeholder="Новая подзадача..." class="flex-1 px-2.5 py-1 rounded app-surface text-xs outline-none">' +
+                '<button type="button" onclick="addTaskDraftSubtask()" class="px-3 py-1 rounded btn-accent text-xs font-bold">+</button>' +
+                '</div>' +
+                '<div id="tm-subtasks-list" class="space-y-1"></div>' +
+                '</div>' +
+
+                '<div class="p-3 app-surface-elevated space-y-2">' +
+                '<div class="flex items-center justify-between"><span class="text-[11px] font-bold">Комментарии</span></div>' +
+                '<div class="flex gap-2">' +
+                '<input id="tm-comment-input" type="text" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addTaskDraftComment();}" placeholder="Написать комментарий..." class="flex-1 px-2.5 py-1 rounded app-surface text-xs outline-none">' +
+                '<button type="button" onclick="addTaskDraftComment()" class="px-3 py-1 rounded btn-accent text-xs font-bold">+</button>' +
+                '</div>' +
+                '<div id="tm-comments-list" class="space-y-1"></div>' +
+                '</div>' +
+
+                '<div class="p-3 app-surface-elevated space-y-2">' +
+                '<div class="flex items-center justify-between">' +
+                '<span class="text-[11px] font-bold">Файлы</span>' +
+                '<label class="px-2.5 py-1 rounded btn-accent text-[11px] font-bold cursor-pointer">+ Прикрепить<input type="file" multiple onchange="onTaskDraftFiles(event)" class="hidden"></label>' +
+                '</div>' +
+                '<div id="tm-files-list" class="flex flex-wrap gap-2"></div>' +
+                '</div>' +
+
+                '<div class="pt-2 flex items-center justify-between gap-2">' +
+                (existing ? '<button type="button" onclick="deleteTaskById(\'' + existing.id + '\')" class="px-3 py-2 rounded app-surface-elevated text-rose-400 hover:bg-rose-500/10 font-semibold">Удалить</button>' : '<span></span>') +
+                '<div class="flex items-center gap-2">' +
+                '<button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded app-surface-elevated hover-chip font-semibold">Отмена</button>' +
+                '<button type="button" onclick="saveTaskFromModal()" class="px-4 py-2 btn-accent font-bold">Сохранить</button>' +
+                '</div>' +
+                '</div>' +
+                '</div>';
+
+            openModal(existing ? 'Редактирование задачи' : 'Новая задача', bodyHtml);
+            renderTaskDraftParts();
+        };
+
+        function renderTaskDraftParts() {
+            if (!__taskEditorDraft) return;
+            var d = __taskEditorDraft;
+
+            var tagsEl = document.getElementById('tm-tags-list');
+            if (tagsEl) {
+                tagsEl.innerHTML = (d.tags || []).map(function(tg, i) {
+                    return '<span class="px-2 py-0.5 rounded app-surface text-[11px] flex items-center gap-1">#' + escHtml(tg) +
+                        '<button type="button" onclick="removeTaskDraftTag(' + i + ')" class="text-muted hover:text-main">✕</button></span>';
+                }).join('');
+            }
+
+            var chkEl = document.getElementById('tm-checklist-list');
+            if (chkEl) {
+                chkEl.innerHTML = (d.checklist || []).map(function(c, i) {
+                    return '<div class="flex items-center justify-between gap-2 p-1.5 rounded app-surface">' +
+                        '<button type="button" onclick="toggleTaskDraftCheck(' + i + ')" class="flex items-center gap-2 text-left min-w-0 flex-1">' +
+                        '<span class="task-check-box ' + (c.done ? 'checked' : '') + '">' + (c.done ? '✓' : '') + '</span>' +
+                        '<span class="' + (c.done ? 'line-through text-muted' : '') + ' truncate">' + escHtml(c.text) + '</span></button>' +
+                        '<button type="button" onclick="removeTaskDraftCheck(' + i + ')" class="text-muted hover:text-main text-xs px-1">✕</button></div>';
+                }).join('');
+            }
+
+            var subEl = document.getElementById('tm-subtasks-list');
+            if (subEl) {
+                subEl.innerHTML = (d.subtasks || []).map(function(s, i) {
+                    return '<div class="flex items-center justify-between gap-2 p-1.5 rounded app-surface">' +
+                        '<button type="button" onclick="toggleTaskDraftSubtask(' + i + ')" class="flex items-center gap-2 text-left min-w-0 flex-1">' +
+                        '<span class="task-check-box ' + (s.done ? 'checked' : '') + '">' + (s.done ? '✓' : '') + '</span>' +
+                        '<span class="' + (s.done ? 'line-through text-muted' : '') + ' truncate">' + escHtml(s.text) + '</span></button>' +
+                        '<button type="button" onclick="removeTaskDraftSubtask(' + i + ')" class="text-muted hover:text-main text-xs px-1">✕</button></div>';
+                }).join('');
+            }
+
+            var comEl = document.getElementById('tm-comments-list');
+            if (comEl) {
+                comEl.innerHTML = (d.comments || []).map(function(cm, i) {
+                    return '<div class="flex items-start justify-between gap-2 p-1.5 rounded app-surface">' +
+                        '<div class="min-w-0"><div>' + escHtml(cm.text) + '</div><div class="text-[10px] text-muted">' + escHtml(cm.time || '') + '</div></div>' +
+                        '<button type="button" onclick="removeTaskDraftComment(' + i + ')" class="text-muted hover:text-main text-xs px-1">✕</button></div>';
+                }).join('');
+            }
+
+            var filesEl = document.getElementById('tm-files-list');
+            if (filesEl) {
+                filesEl.innerHTML = (d.attachments || []).map(function(f, i) {
+                    var isImg = f.dataUrl && f.dataUrl.indexOf('data:image/') === 0;
+                    return '<div class="p-1.5 rounded app-surface flex items-center gap-2 text-[11px]">' +
+                        (isImg ? '<img src="' + f.dataUrl + '" alt="" class="w-8 h-8 object-cover rounded">' : '<span class="px-1.5 py-1 rounded app-surface-elevated">Файл</span>') +
+                        '<span class="max-w-[120px] truncate">' + escHtml(f.name) + '</span>' +
+                        '<button type="button" onclick="removeTaskDraftFile(' + i + ')" class="text-muted hover:text-main">✕</button></div>';
+                }).join('');
+            }
+        }
+
+        window.addTaskDraftTag = function() {
+            var inp = document.getElementById('tm-tag-input');
+            var val = (inp && inp.value || '').trim().replace(/^#+/, '');
+            if (!val || !__taskEditorDraft) return;
+            __taskEditorDraft.tags = __taskEditorDraft.tags || [];
+            if (__taskEditorDraft.tags.indexOf(val) === -1) __taskEditorDraft.tags.push(val);
+            inp.value = '';
+            renderTaskDraftParts();
+        };
+
+        window.removeTaskDraftTag = function(i) {
+            if (!__taskEditorDraft) return;
+            __taskEditorDraft.tags.splice(i, 1);
+            renderTaskDraftParts();
+        };
+
+        window.addTaskDraftCheck = function() {
+            var inp = document.getElementById('tm-check-input');
+            var val = (inp && inp.value || '').trim();
+            if (!val || !__taskEditorDraft) return;
+            __taskEditorDraft.checklist = __taskEditorDraft.checklist || [];
+            __taskEditorDraft.checklist.push({ id: uid('chk'), text: val, done: false });
+            inp.value = '';
+            renderTaskDraftParts();
+        };
+
+        window.toggleTaskDraftCheck = function(i) {
+            if (!__taskEditorDraft || !__taskEditorDraft.checklist[i]) return;
+            __taskEditorDraft.checklist[i].done = !__taskEditorDraft.checklist[i].done;
+            renderTaskDraftParts();
+        };
+
+        window.removeTaskDraftCheck = function(i) {
+            if (!__taskEditorDraft) return;
+            __taskEditorDraft.checklist.splice(i, 1);
+            renderTaskDraftParts();
+        };
+
+        window.addTaskDraftSubtask = function() {
+            var inp = document.getElementById('tm-subtask-input');
+            var val = (inp && inp.value || '').trim();
+            if (!val || !__taskEditorDraft) return;
+            __taskEditorDraft.subtasks = __taskEditorDraft.subtasks || [];
+            __taskEditorDraft.subtasks.push({ id: uid('sub'), text: val, done: false });
+            inp.value = '';
+            renderTaskDraftParts();
+        };
+
+        window.toggleTaskDraftSubtask = function(i) {
+            if (!__taskEditorDraft || !__taskEditorDraft.subtasks[i]) return;
+            __taskEditorDraft.subtasks[i].done = !__taskEditorDraft.subtasks[i].done;
+            renderTaskDraftParts();
+        };
+
+        window.removeTaskDraftSubtask = function(i) {
+            if (!__taskEditorDraft) return;
+            __taskEditorDraft.subtasks.splice(i, 1);
+            renderTaskDraftParts();
+        };
+
+        window.addTaskDraftComment = function() {
+            var inp = document.getElementById('tm-comment-input');
+            var val = (inp && inp.value || '').trim();
+            if (!val || !__taskEditorDraft) return;
+            __taskEditorDraft.comments = __taskEditorDraft.comments || [];
+            __taskEditorDraft.comments.push({ id: uid('cm'), text: val, time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) });
+            inp.value = '';
+            renderTaskDraftParts();
+        };
+
+        window.removeTaskDraftComment = function(i) {
+            if (!__taskEditorDraft) return;
+            __taskEditorDraft.comments.splice(i, 1);
+            renderTaskDraftParts();
+        };
+
+        window.onTaskDraftFiles = function(ev) {
+            var files = ev && ev.target && ev.target.files ? Array.from(ev.target.files) : [];
+            if (!files.length || !__taskEditorDraft) return;
+            __taskEditorDraft.attachments = __taskEditorDraft.attachments || [];
+            files.forEach(function(file) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    __taskEditorDraft.attachments.push({ name: file.name, dataUrl: e.target.result });
+                    renderTaskDraftParts();
+                };
+                reader.readAsDataURL(file);
+            });
+        };
+
+        window.removeTaskDraftFile = function(i) {
+            if (!__taskEditorDraft) return;
+            __taskEditorDraft.attachments.splice(i, 1);
+            renderTaskDraftParts();
+        };
+
+        window.saveTaskFromModal = function() {
+            if (!__taskEditorDraft) return;
+            var titleEl = document.getElementById('tm-title');
+            var title = (titleEl && titleEl.value || '').trim();
+            if (!title) {
+                showToast('Введите название задачи');
+                return;
+            }
+
+            var updated = Object.assign({}, __taskEditorDraft, {
+                id: __taskEditorDraft.id || uid('task'),
+                title: title,
+                description: (document.getElementById('tm-desc').value || '').trim(),
+                date: document.getElementById('tm-date').value || formatDateISO(new Date()),
+                time: document.getElementById('tm-time').value || '',
+                deadline: document.getElementById('tm-deadline').value || '',
+                projectId: document.getElementById('tm-project').value || '',
+                priority: document.getElementById('tm-priority').value || 'medium',
+                repeat: document.getElementById('tm-repeat').value || 'none',
+                place: (document.getElementById('tm-place').value || '').trim()
+            });
+
+            var idx = (state.tasks || []).findIndex(function(t) { return t.id === updated.id; });
+            if (idx !== -1) state.tasks[idx] = updated;
+            else state.tasks.unshift(updated);
+
+            __taskEditorDraft = null;
+            closeModal();
+            saveState(true);
+            showToast('Задача сохранена');
+        };
+
+        window.toggleTaskDone = function(taskId) {
+            state.tasks = (state.tasks || []).map(function(t) {
+                if (t.id === taskId) {
+                    return Object.assign({}, t, { status: t.status === 'done' ? 'todo' : 'done' });
+                }
+                return t;
+            });
+            saveState(true);
+        };
+
+        window.deleteTaskById = function(taskId) {
+            state.tasks = (state.tasks || []).filter(function(t) { return t.id !== taskId; });
+            closeModal();
+            saveState(true);
+            showToast('Задача удалена');
+        };
+
+        function renderTaskCard(t) {
+            var done = t.status === 'done';
+            var proj = getProjectById(t.projectId);
+            var chkDone = (t.checklist || []).filter(function(c) { return c.done; }).length;
+            var chkTotal = (t.checklist || []).length;
+
+            return '<div class="p-3 app-surface-elevated flex items-start justify-between gap-2">' +
+                '<div class="flex items-start gap-2.5 min-w-0 flex-1">' +
+                '<button type="button" onclick="toggleTaskDone(\'' + t.id + '\')" class="task-check-box mt-0.5 ' + (done ? 'checked' : '') + '">' + (done ? '✓' : '') + '</button>' +
+                '<div class="min-w-0 flex-1 cursor-pointer" onclick="openTaskModal(\'' + t.id + '\')">' +
+                '<div class="text-xs font-semibold ' + (done ? 'line-through text-muted' : '') + '">' + escHtml(t.title) + '</div>' +
+                (t.description ? '<div class="text-[11px] text-muted mt-0.5 line-clamp-1">' + escHtml(t.description) + '</div>' : '') +
+                '<div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] text-muted">' +
+                (t.date ? '<span>' + escHtml(formatRuDate(t.date)) + (t.time ? ' · ' + escHtml(t.time) : '') + '</span>' : '') +
+                (proj ? '<span class="px-1.5 py-0.5 rounded app-surface" style="color:' + escHtml(proj.color) + '">' + escHtml(proj.name) + '</span>' : '') +
+                (chkTotal ? '<span class="px-1.5 py-0.5 rounded app-surface">Чек-лист ' + chkDone + '/' + chkTotal + '</span>' : '') +
+                (t.place ? '<span>' + escHtml(t.place) + '</span>' : '') +
+                '</div>' +
+                '</div>' +
+                '</div>' +
+                '<button type="button" onclick="openTaskModal(\'' + t.id + '\')" class="text-xs text-muted hover:text-main px-1.5 py-0.5">✎</button>' +
+                '</div>';
+        }
+
+        function renderOverviewView() {
+            var todayISO = formatDateISO(new Date());
+            var todayTasks = (state.tasks || []).filter(function(t) { return t.date === todayISO; });
+            var fin = computeFinanceTotals('month');
+            var totalGoalsSaved = (state.goals || []).reduce(function(acc, g) { return acc + (Number(g.currentAmount) || 0); }, 0);
+            var totalGoalsTarget = (state.goals || []).reduce(function(acc, g) { return acc + (Number(g.targetAmount) || 0); }, 0);
+
+            var detailHtml = '';
+            if (state.overviewFinanceDetail === 'income') {
+                var incomes = fin.items.filter(function(tr) { return tr.type === 'income'; });
+                var byCat = {};
+                incomes.forEach(function(tr) {
+                    var cat = tr.category || 'Доход';
+                    byCat[cat] = (byCat[cat] || 0) + (Number(tr.amount) || 0);
+                });
+                detailHtml = '<div class="p-3.5 app-surface space-y-2.5">' +
+                    '<div class="flex items-center justify-between"><span class="text-xs font-bold">Источники и поступления доходов</span>' +
+                    '<button type="button" onclick="toggleOverviewFinanceDetail(\'income\')" class="text-xs text-muted hover:text-main">Скрыть</button></div>' +
+                    (incomes.length ? (
+                        '<div class="flex flex-wrap gap-2">' + Object.keys(byCat).map(function(cat) {
+                            var pct = fin.income > 0 ? Math.round((byCat[cat] / fin.income) * 100) : 0;
+                            return '<div class="px-2.5 py-1.5 rounded app-surface-elevated text-xs"><span class="font-semibold">' + escHtml(cat) + '</span> · <span class="text-emerald-400 font-bold">' + formatMoney(byCat[cat]) + '</span> <span class="text-muted">(' + pct + '%)</span></div>';
+                        }).join('') + '</div>' +
+                        '<div class="space-y-1.5">' + incomes.map(function(tr) {
+                            return '<div class="p-2 rounded app-surface-elevated flex items-center justify-between text-xs">' +
+                                '<div><div class="font-semibold">' + escHtml(tr.note || tr.category) + '</div><div class="text-[10px] text-muted">Источник: ' + escHtml(tr.category) + ' · ' + escHtml(formatRuDate(tr.date)) + '</div></div>' +
+                                '<span class="font-bold text-emerald-400">+' + formatMoney(tr.amount) + '</span></div>';
+                        }).join('') + '</div>'
+                    ) : '<div class="text-xs text-muted">Поступлений за выбранный период нет</div>') +
+                    '</div>';
+            } else if (state.overviewFinanceDetail === 'expense') {
+                var expenses = fin.items.filter(function(tr) { return tr.type === 'expense'; });
+                detailHtml = '<div class="p-3.5 app-surface space-y-2">' +
+                    '<div class="flex items-center justify-between"><span class="text-xs font-bold">Расходы за период</span>' +
+                    '<button type="button" onclick="toggleOverviewFinanceDetail(\'expense\')" class="text-xs text-muted hover:text-main">Скрыть</button></div>' +
+                    (expenses.length ? expenses.map(function(tr) {
+                        return '<div class="p-2 rounded app-surface-elevated flex items-center justify-between text-xs">' +
+                            '<div><div class="font-semibold">' + escHtml(tr.note || tr.category) + '</div><div class="text-[10px] text-muted">' + escHtml(tr.category) + ' · ' + escHtml(formatRuDate(tr.date)) + '</div></div>' +
+                            '<span class="font-bold text-rose-400">-' + formatMoney(tr.amount) + '</span></div>';
+                    }).join('') : '<div class="text-xs text-muted">Расходов за период нет</div>') +
+                    '</div>';
+            }
+
+            return '<div class="space-y-4">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div><h1 class="text-lg font-bold">Обзор</h1><p class="text-xs text-muted">' + escHtml(formatRuDate(todayISO)) + '</p></div>' +
+                '<div class="flex items-center gap-2">' +
+                '<button type="button" onclick="openTaskModal(null, \'' + todayISO + '\')" class="px-3 py-1.5 btn-accent text-xs font-bold">+ Задача</button>' +
+                '<button type="button" onclick="openTransactionModal(\'expense\')" class="px-3 py-1.5 rounded-md app-surface-elevated hover-chip text-xs font-semibold">+ Операция</button>' +
+                '</div></div>' +
+
+                '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+                '<button type="button" onclick="openFinanceWithFilter(\'all\')" class="p-4 app-surface hover-chip text-left">' +
+                '<div class="text-xs text-muted">Баланс периода</div>' +
+                '<div class="text-xl font-bold mt-1 ' + (fin.balance >= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' + (fin.balance >= 0 ? '+' : '') + formatMoney(fin.balance) + '</div>' +
+                '<div class="text-[11px] text-muted mt-1">Нажмите для перехода в финансы</div></button>' +
+
+                '<button type="button" onclick="toggleOverviewFinanceDetail(\'income\')" class="p-4 app-surface hover-chip text-left">' +
+                '<div class="text-xs text-muted">Доходы</div>' +
+                '<div class="text-xl font-bold text-emerald-400 mt-1">+' + formatMoney(fin.income) + '</div>' +
+                '<div class="text-[11px] text-muted mt-1">Показать источники поступлений</div></button>' +
+
+                '<button type="button" onclick="toggleOverviewFinanceDetail(\'expense\')" class="p-4 app-surface hover-chip text-left">' +
+                '<div class="text-xs text-muted">Расходы</div>' +
+                '<div class="text-xl font-bold text-rose-400 mt-1">-' + formatMoney(fin.expense) + '</div>' +
+                '<div class="text-[11px] text-muted mt-1">Показать траты за период</div></button>' +
+                '</div>' +
+
+                detailHtml +
+
+                '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">' +
+                '<div class="lg:col-span-7 p-4 app-surface space-y-2.5">' +
+                '<div class="flex items-center justify-between"><h2 class="text-sm font-bold">Задачи на сегодня</h2>' +
+                '<button type="button" onclick="setActiveView(\'inbox\')" class="text-xs text-blue-400 hover:underline">Все задачи</button></div>' +
+                (todayTasks.length ? todayTasks.map(renderTaskCard).join('') : '<div class="py-6 text-center text-xs text-muted">На сегодня задач нет</div>') +
+                '</div>' +
+
+                '<div class="lg:col-span-5 p-4 app-surface space-y-3">' +
+                '<div class="flex items-center justify-between"><h2 class="text-sm font-bold">Копилка</h2>' +
+                '<button type="button" onclick="setActiveView(\'piggy\')" class="text-xs text-blue-400 hover:underline">Открыть</button></div>' +
+                '<div class="p-3 app-surface-elevated space-y-1.5">' +
+                '<div class="text-xs text-muted">Накоплено по целям</div>' +
+                '<div class="text-lg font-bold text-blue-400">' + formatMoney(totalGoalsSaved) + ' <span class="text-xs font-normal text-muted">из ' + formatMoney(totalGoalsTarget) + '</span></div>' +
+                '</div>' +
+                (state.goals || []).slice(0, 3).map(function(g) {
+                    var pct = g.targetAmount > 0 ? Math.min(100, Math.round((g.currentAmount / g.targetAmount) * 100)) : 0;
+                    return '<div class="p-2.5 app-surface-elevated space-y-1">' +
+                        '<div class="flex items-center justify-between text-xs"><span class="font-semibold truncate">' + escHtml(g.title) + '</span><span class="font-bold text-blue-400">' + pct + '%</span></div>' +
+                        '<div class="w-full h-1.5 rounded bg-slate-800 overflow-hidden"><div class="h-full bg-blue-500" style="width:' + pct + '%"></div></div>' +
+                        '</div>';
+                }).join('') +
+                '</div>' +
+                '</div>' +
+                '</div>';
+        }
+
+        window.toggleOverviewFinanceDetail = function(kind) {
+            state.overviewFinanceDetail = state.overviewFinanceDetail === kind ? null : kind;
+            saveState(true);
+        };
+
+        window.openFinanceWithFilter = function(filterType) {
+            state.activeView = 'finance';
+            state.financeTab = 'transactions';
+            state.financeTypeFilter = filterType || 'all';
+            saveState(true);
+        };
+
+        window.setCalendarViewMode = function(mode) {
+            state.calendarViewMode = mode;
+            saveState(true);
+        };
+
+        window.stepCalendarCursor = function(delta) {
+            var mode = state.calendarViewMode || 'month';
+            var cur = state.calendarCursor || formatDateISO(new Date());
+            var parts = cur.split('-');
+            var y = Number(parts[0]);
+            var m = Number(parts[1]) - 1;
+
+            if (mode === 'month') {
+                state.calendarCursor = formatDateISO(new Date(y, m + delta, 1));
+            } else if (mode === 'week') {
+                state.calendarCursor = addDaysISO(cur, delta * 7);
+            } else {
+                state.calendarCursor = addDaysISO(cur, delta * 3);
+            }
+            saveState(true);
+        };
+
+        window.selectCalendarDay = function(iso) {
+            state.selectedDate = iso;
+            state.calendarCursor = iso;
+            saveState(true);
+        };
+
+        function renderDayEventsMini(iso) {
+            var tasks = (state.tasks || []).filter(function(t) { return t.date === iso; });
+            var shifts = (state.shifts || []).filter(function(s) { return s.date === iso; });
+            var html = '';
+            tasks.slice(0, 3).forEach(function(t) {
+                var done = t.status === 'done';
+                html += '<div onclick="event.stopPropagation(); openTaskModal(\'' + t.id + '\')" class="px-1.5 py-0.5 rounded text-[10px] truncate app-surface hover-chip ' + (done ? 'line-through text-muted opacity-60' : '') + '">' + escHtml(t.title) + '</div>';
+            });
+            shifts.slice(0, 2).forEach(function(s) {
+                var cl = getClientById(s.clientId);
+                var done = s.status === 'done';
+                html += '<div onclick="event.stopPropagation(); openShiftModal(\'' + s.id + '\')" class="px-1.5 py-0.5 rounded text-[10px] truncate app-surface hover-chip text-amber-400 ' + (done ? 'line-through opacity-60' : '') + '">' + escHtml(cl ? cl.name : 'Смена') + '</div>';
+            });
+            return html;
+        }
+
+        function renderCalendarView() {
+            var mode = state.calendarViewMode || 'month';
+            var cursor = state.calendarCursor || state.selectedDate || formatDateISO(new Date());
+            var parts = cursor.split('-');
+            var curDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            var monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+            var weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            var todayISO = formatDateISO(new Date());
+            var selISO = state.selectedDate || todayISO;
+
+            var gridHtml = '';
+            if (mode === 'month') {
+                var y = curDate.getFullYear();
+                var m = curDate.getMonth();
+                var firstDay = new Date(y, m, 1);
+                var startOffset = (firstDay.getDay() + 6) % 7;
+                var gridStart = new Date(y, m, 1 - startOffset);
+
+                gridHtml += '<div class="grid grid-cols-7 gap-1 text-center text-[11px] text-muted pb-1">' +
+                    weekDays.map(function(wd) { return '<div>' + wd + '</div>'; }).join('') + '</div>';
+                gridHtml += '<div class="grid grid-cols-7 gap-1">';
+                for (var i = 0; i < 42; i++) {
+                    var cellDate = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+                    var iso = formatDateISO(cellDate);
+                    var inMonth = cellDate.getMonth() === m;
+                    var isSelected = iso === selISO;
+                    var isToday = iso === todayISO;
+
+                    gridHtml += '<div onclick="selectCalendarDay(\'' + iso + '\')" class="min-h-[82px] p-1.5 rounded app-surface-elevated hover-chip cursor-pointer flex flex-col justify-between ' +
+                        (!inMonth ? 'opacity-40 ' : '') + (isSelected ? 'ring-1 ring-blue-500 ' : '') + '">' +
+                        '<div class="flex items-center justify-between">' +
+                        '<button type="button" onclick="event.stopPropagation(); openTaskModal(null, \'' + iso + '\')" class="text-[11px] text-muted hover:text-main">+</button>' +
+                        '<span class="text-[11px] font-bold ' + (isToday ? 'px-1.5 py-0.2 rounded bg-blue-500 text-white' : '') + '">' + cellDate.getDate() + '</span>' +
+                        '</div>' +
+                        '<div class="space-y-0.5 mt-1">' + renderDayEventsMini(iso) + '</div>' +
+                        '</div>';
+                }
+                gridHtml += '</div>';
+            } else {
+                var colsCount = mode === 'week' ? 7 : 3;
+                var startD = curDate;
+                if (mode === 'week') {
+                    var dow = (curDate.getDay() + 6) % 7;
+                    startD = new Date(curDate.getFullYear(), curDate.getMonth(), curDate.getDate() - dow);
+                }
+                gridHtml += '<div class="grid grid-cols-1 sm:grid-cols-' + colsCount + ' gap-2">';
+                for (var c = 0; c < colsCount; c++) {
+                    var dObj = new Date(startD.getFullYear(), startD.getMonth(), startD.getDate() + c);
+                    var dIso = formatDateISO(dObj);
+                    var wdName = weekDays[(dObj.getDay() + 6) % 7];
+                    gridHtml += '<div onclick="selectCalendarDay(\'' + dIso + '\')" class="p-2.5 rounded app-surface-elevated space-y-2 min-h-[160px] ' + (dIso === selISO ? 'ring-1 ring-blue-500' : '') + '">' +
+                        '<div class="flex items-center justify-between border-b border-subtle pb-1.5">' +
+                        '<span class="text-xs font-bold">' + wdName + ', ' + dObj.getDate() + ' ' + monthNames[dObj.getMonth()].slice(0, 3).toLowerCase() + '</span>' +
+                        '<button type="button" onclick="event.stopPropagation(); openTaskModal(null, \'' + dIso + '\')" class="text-xs text-blue-400 font-bold">+</button>' +
+                        '</div>' +
+                        '<div class="space-y-1">' + renderDayEventsMini(dIso) + '</div>' +
+                        '</div>';
+                }
+                gridHtml += '</div>';
+            }
+
+            var dayTasks = (state.tasks || []).filter(function(t) { return t.date === selISO; });
+            var dayShifts = (state.shifts || []).filter(function(s) { return s.date === selISO; });
+
+            return '<div class="space-y-4">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2">' +
+                '<button type="button" onclick="stepCalendarCursor(-1)" class="px-2.5 py-1.5 rounded app-surface hover-chip text-xs font-bold">‹</button>' +
+                '<span class="text-sm font-bold min-w-[130px] text-center">' + monthNames[curDate.getMonth()] + ' ' + curDate.getFullYear() + '</span>' +
+                '<button type="button" onclick="stepCalendarCursor(1)" class="px-2.5 py-1.5 rounded app-surface hover-chip text-xs font-bold">›</button>' +
+                '<button type="button" onclick="selectCalendarDay(\'' + todayISO + '\')" class="px-2.5 py-1.5 rounded app-surface hover-chip text-xs font-semibold">Сегодня</button>' +
+                '</div>' +
+
+                '<div class="flex items-center gap-1 p-1 rounded-md app-surface">' +
+                '<button type="button" onclick="setCalendarViewMode(\'month\')" class="px-2.5 py-1 rounded text-xs ' + (mode === 'month' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Месяц</button>' +
+                '<button type="button" onclick="setCalendarViewMode(\'week\')" class="px-2.5 py-1 rounded text-xs ' + (mode === 'week' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Неделя</button>' +
+                '<button type="button" onclick="setCalendarViewMode(\'3days\')" class="px-2.5 py-1 rounded text-xs ' + (mode === '3days' ? 'nav-pill-active' : 'text-muted hover-chip') + '">3 дня</button>' +
+                '</div>' +
+                '</div>' +
+
+                '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">' +
+                '<div class="lg:col-span-8 p-3 app-surface">' + gridHtml + '</div>' +
+
+                '<div class="lg:col-span-4 p-4 app-surface space-y-3">' +
+                '<div class="flex items-center justify-between">' +
+                '<h2 class="text-sm font-bold">' + escHtml(formatRuDate(selISO)) + '</h2>' +
+                '<button type="button" onclick="openTaskModal(null, \'' + selISO + '\')" class="px-2.5 py-1 btn-accent text-xs font-bold">+ Дело</button>' +
+                '</div>' +
+                '<div class="space-y-2">' +
+                (dayTasks.length ? dayTasks.map(renderTaskCard).join('') : '<div class="text-xs text-muted py-2">Задач на этот день нет</div>') +
+                '</div>' +
+                (dayShifts.length ? (
+                    '<div class="pt-2 border-t border-subtle space-y-1.5">' +
+                    '<div class="text-[11px] font-bold uppercase text-muted">Смены</div>' +
+                    dayShifts.map(function(s) {
+                        var cl = getClientById(s.clientId);
+                        var done = s.status === 'done';
+                        return '<div onclick="openShiftModal(\'' + s.id + '\')" class="p-2 rounded app-surface-elevated hover-chip cursor-pointer flex items-center justify-between text-xs">' +
+                            '<span class="' + (done ? 'line-through text-muted' : 'font-semibold') + '">' + escHtml(cl ? cl.name : 'Смена') + '</span>' +
+                            '<span class="font-bold text-amber-400">' + formatMoney(s.amount) + '</span></div>';
+                    }).join('') +
+                    '</div>'
+                ) : '') +
+                '</div>' +
+                '</div>' +
+                '</div>';
+        }
+
+        window.setShiftsSubView = function(sub) {
+            state.shiftsSubView = sub;
+            saveState(true);
+        };
+
+        window.stepShiftsMonth = function(delta) {
+            var cur = state.shiftsCalendarCursor || formatDateISO(new Date());
+            var p = cur.split('-');
+            state.shiftsCalendarCursor = formatDateISO(new Date(Number(p[0]), Number(p[1]) - 1 + delta, 1));
+            saveState(true);
+        };
+
+        window.selectShiftsCalendarDate = function(iso) {
+            state.shiftsSelectedDate = iso;
+            saveState(true);
+        };
+
+        window.openShiftModal = function(shiftId, presetDate) {
+            var sh = shiftId ? (state.shifts || []).find(function(s) { return s.id === shiftId; }) : null;
+            var clients = state.clients || [];
+            var defClient = sh ? sh.clientId : (clients[0] ? clients[0].id : '');
+            var defRate = sh ? sh.amount : (clients[0] ? clients[0].rate : 5000);
+
+            var clientOpts = clients.map(function(c) {
+                return '<option value="' + escHtml(c.id) + '"' + (defClient === c.id ? ' selected' : '') + '>' + escHtml(c.name) + ' (' + formatMoney(c.rate) + ')</option>';
+            }).join('');
+
+            var html = '<div class="space-y-3">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Клиент</label>' +
+                '<select id="shm-client" onchange="onShiftClientSelect(this.value)" class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none">' +
+                (clientOpts || '<option value="">Сначала добавьте клиента</option>') + '</select></div>' +
+                '<div class="grid grid-cols-2 gap-2">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Дата</label><input id="shm-date" type="date" value="' + escHtml(sh ? sh.date : (presetDate || state.shiftsSelectedDate || formatDateISO(new Date()))) + '" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Сумма (' + escHtml(state.settings.currency || '₽') + ')</label><input id="shm-amount" type="number" value="' + escHtml(defRate) + '" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-2">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Начало</label><input id="shm-start" type="time" value="' + escHtml(sh ? sh.startTime : '09:00') + '" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Окончание</label><input id="shm-end" type="time" value="' + escHtml(sh ? sh.endTime : '17:00') + '" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '</div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Статус</label>' +
+                '<select id="shm-status" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none">' +
+                '<option value="planned"' + ((!sh || sh.status !== 'done') ? ' selected' : '') + '>Запланирована</option>' +
+                '<option value="done"' + (sh && sh.status === 'done' ? ' selected' : '') + '>Выполнена</option>' +
+                '</select></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Заметка</label><input id="shm-note" type="text" value="' + escHtml(sh ? sh.note : '') + '" placeholder="Описание работ..." class="w-full px-3 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div class="pt-2 flex items-center justify-between gap-2">' +
+                (sh ? '<button type="button" onclick="deleteShiftById(\'' + sh.id + '\')" class="px-3 py-2 rounded app-surface-elevated text-rose-400 font-semibold">Удалить</button>' : '<span></span>') +
+                '<div class="flex gap-2">' +
+                '<button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded app-surface-elevated hover-chip font-semibold">Отмена</button>' +
+                '<button type="button" onclick="saveShiftFromModal(\'' + (sh ? sh.id : '') + '\')" class="px-4 py-2 btn-accent font-bold">Сохранить</button>' +
+                '</div></div></div>';
+
+            openModal(sh ? 'Редактирование смены' : 'Новая смена', html);
+        };
+
+        window.onShiftClientSelect = function(clientId) {
+            var cl = getClientById(clientId);
+            var amtInp = document.getElementById('shm-amount');
+            if (cl && amtInp) amtInp.value = cl.rate || 0;
+        };
+
+        window.saveShiftFromModal = function(existingId) {
+            var clientId = document.getElementById('shm-client').value;
+            var date = document.getElementById('shm-date').value || formatDateISO(new Date());
+            var amount = Number(document.getElementById('shm-amount').value) || 0;
+            var startTime = document.getElementById('shm-start').value || '09:00';
+            var endTime = document.getElementById('shm-end').value || '17:00';
+            var status = document.getElementById('shm-status').value || 'planned';
+            var note = (document.getElementById('shm-note').value || '').trim();
+
+            var record = {
+                id: existingId || uid('sh'),
+                clientId: clientId,
+                date: date,
+                startTime: startTime,
+                endTime: endTime,
+                amount: amount,
+                status: status,
+                note: note
+            };
+
+            var idx = (state.shifts || []).findIndex(function(s) { return s.id === record.id; });
+            if (idx !== -1) state.shifts[idx] = record;
+            else state.shifts.unshift(record);
+
+            closeModal();
+            saveState(true);
+            showToast('Смена сохранена');
+        };
+
+        window.toggleShiftDone = function(shiftId) {
+            state.shifts = (state.shifts || []).map(function(s) {
+                if (s.id === shiftId) {
+                    return Object.assign({}, s, { status: s.status === 'done' ? 'planned' : 'done' });
+                }
+                return s;
+            });
+            saveState(true);
+        };
+
+        window.deleteShiftById = function(shiftId) {
+            state.shifts = (state.shifts || []).filter(function(s) { return s.id !== shiftId; });
+            closeModal();
+            saveState(true);
+            showToast('Смена удалена');
+        };
+
+        window.openClientModal = function(clientId) {
+            var cl = clientId ? getClientById(clientId) : null;
+            var html = '<div class="space-y-3">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Имя клиента / объекта</label><input id="clm-name" type="text" value="' + escHtml(cl ? cl.name : '') + '" class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div class="grid grid-cols-2 gap-2">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Ставка за смену</label><input id="clm-rate" type="number" value="' + escHtml(cl ? cl.rate : 5000) + '" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Телефон</label><input id="clm-phone" type="text" value="' + escHtml(cl ? cl.phone : '') + '" class="w-full px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '</div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Заметка</label><input id="clm-note" type="text" value="' + escHtml(cl ? cl.note : '') + '" class="w-full px-3 py-1.5 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div class="pt-2 flex justify-end gap-2">' +
+                '<button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded app-surface-elevated hover-chip font-semibold">Отмена</button>' +
+                '<button type="button" onclick="saveClientFromModal(\'' + (cl ? cl.id : '') + '\')" class="px-4 py-2 btn-accent font-bold">Сохранить</button>' +
+                '</div></div>';
+            openModal(cl ? 'Редактирование клиента' : 'Новый клиент', html);
+        };
+
+        window.saveClientFromModal = function(existingId) {
+            var name = (document.getElementById('clm-name').value || '').trim();
+            if (!name) {
+                showToast('Укажите имя клиента');
+                return;
+            }
+            var rec = {
+                id: existingId || uid('cl'),
+                name: name,
+                rate: Number(document.getElementById('clm-rate').value) || 0,
+                rateType: 'shift',
+                color: '#3b82f6',
+                phone: (document.getElementById('clm-phone').value || '').trim(),
+                note: (document.getElementById('clm-note').value || '').trim()
+            };
+            var idx = (state.clients || []).findIndex(function(c) { return c.id === rec.id; });
+            if (idx !== -1) state.clients[idx] = rec;
+            else state.clients.push(rec);
+            closeModal();
+            saveState(true);
+            showToast('Клиент сохранён');
+        };
+
+        function renderShiftsListTab() {
+            var shifts = state.shifts || [];
+            var totalPlanned = shifts.reduce(function(a, s) { return a + (Number(s.amount) || 0); }, 0);
+            var totalDone = shifts.filter(function(s) { return s.status === 'done'; }).reduce(function(a, s) { return a + (Number(s.amount) || 0); }, 0);
+
+            return '<div class="space-y-3">' +
+                '<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">' +
+                '<div class="p-3 app-surface"><div class="text-[11px] text-muted">Всего смен</div><div class="text-base font-bold mt-0.5">' + shifts.length + '</div></div>' +
+                '<div class="p-3 app-surface"><div class="text-[11px] text-muted">Выполнено на сумму</div><div class="text-base font-bold text-emerald-400 mt-0.5">' + formatMoney(totalDone) + '</div></div>' +
+                '<div class="p-3 app-surface"><div class="text-[11px] text-muted">План всего</div><div class="text-base font-bold text-amber-400 mt-0.5">' + formatMoney(totalPlanned) + '</div></div>' +
+                '</div>' +
+
+                '<div class="space-y-2">' +
+                (shifts.length ? shifts.map(function(s) {
+                    var cl = getClientById(s.clientId);
+                    var done = s.status === 'done';
+                    return '<div class="p-3 app-surface flex items-center justify-between gap-2">' +
+                        '<div class="flex items-center gap-2.5 min-w-0">' +
+                        '<button type="button" onclick="toggleShiftDone(\'' + s.id + '\')" class="task-check-box ' + (done ? 'checked' : '') + '">' + (done ? '✓' : '') + '</button>' +
+                        '<div onclick="openShiftModal(\'' + s.id + '\')" class="min-w-0 cursor-pointer">' +
+                        '<div class="text-xs font-semibold ' + (done ? 'line-through text-muted' : '') + '">' + escHtml(cl ? cl.name : 'Смена') + '</div>' +
+                        '<div class="text-[11px] text-muted">' + escHtml(formatRuDate(s.date)) + ' · ' + escHtml(s.startTime || '') + '–' + escHtml(s.endTime || '') + (s.note ? ' · ' + escHtml(s.note) : '') + '</div>' +
+                        '</div></div>' +
+                        '<div class="text-right shrink-0">' +
+                        '<div class="text-xs font-bold text-amber-400">' + formatMoney(s.amount) + '</div>' +
+                        '<div class="text-[10px] text-muted">' + (done ? 'Выполнена' : 'План') + '</div>' +
+                        '</div></div>';
+                }).join('') : '<div class="p-6 text-center text-xs text-muted app-surface">Смен пока нет</div>') +
+                '</div></div>';
+        }
+
+        function renderShiftsCalendarTab() {
+            var cur = state.shiftsCalendarCursor || formatDateISO(new Date());
+            var p = cur.split('-');
+            var y = Number(p[0]);
+            var m = Number(p[1]) - 1;
+            var monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+            var weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            var firstDay = new Date(y, m, 1);
+            var startOffset = (firstDay.getDay() + 6) % 7;
+            var gridStart = new Date(y, m, 1 - startOffset);
+            var selIso = state.shiftsSelectedDate || formatDateISO(new Date());
+            var todayISO = formatDateISO(new Date());
+
+            var cells = '';
+            for (var i = 0; i < 42; i++) {
+                var dObj = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+                var iso = formatDateISO(dObj);
+                var inMonth = dObj.getMonth() === m;
+                var dayShifts = (state.shifts || []).filter(function(s) { return s.date === iso; });
+                var daySum = dayShifts.reduce(function(a, s) { return a + (Number(s.amount) || 0); }, 0);
+
+                cells += '<div onclick="selectShiftsCalendarDate(\'' + iso + '\')" class="min-h-[78px] p-1.5 rounded app-surface-elevated hover-chip cursor-pointer flex flex-col justify-between ' +
+                    (!inMonth ? 'opacity-40 ' : '') + (iso === selIso ? 'ring-1 ring-blue-500 ' : '') + '">' +
+                    '<div class="flex items-center justify-between">' +
+                    '<button type="button" onclick="event.stopPropagation(); openShiftModal(null, \'' + iso + '\')" class="text-[11px] text-muted hover:text-main">+</button>' +
+                    '<span class="text-[11px] font-bold ' + (iso === todayISO ? 'px-1.5 py-0.2 rounded bg-blue-500 text-white' : '') + '">' + dObj.getDate() + '</span>' +
+                    '</div>' +
+                    (daySum > 0 ? '<div class="text-[10px] font-bold text-amber-400 truncate">' + formatMoney(daySum) + '</div>' : '<div class="text-[10px] text-muted">—</div>') +
+                    '</div>';
+            }
+
+            var selShifts = (state.shifts || []).filter(function(s) { return s.date === selIso; });
+
+            return '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">' +
+                '<div class="lg:col-span-8 p-3 app-surface space-y-2">' +
+                '<div class="flex items-center justify-between pb-1">' +
+                '<button type="button" onclick="stepShiftsMonth(-1)" class="px-2.5 py-1 rounded app-surface-elevated hover-chip text-xs font-bold">‹</button>' +
+                '<span class="text-xs font-bold">' + monthNames[m] + ' ' + y + '</span>' +
+                '<button type="button" onclick="stepShiftsMonth(1)" class="px-2.5 py-1 rounded app-surface-elevated hover-chip text-xs font-bold">›</button>' +
+                '</div>' +
+                '<div class="grid grid-cols-7 gap-1 text-center text-[10px] text-muted">' +
+                weekDays.map(function(w) { return '<div>' + w + '</div>'; }).join('') + '</div>' +
+                '<div class="grid grid-cols-7 gap-1">' + cells + '</div>' +
+                '</div>' +
+
+                '<div class="lg:col-span-4 p-4 app-surface space-y-2.5">' +
+                '<div class="flex items-center justify-between">' +
+                '<span class="text-xs font-bold">' + escHtml(formatRuDate(selIso)) + '</span>' +
+                '<button type="button" onclick="openShiftModal(null, \'' + selIso + '\')" class="px-2.5 py-1 btn-accent text-xs font-bold">+ Смена</button>' +
+                '</div>' +
+                (selShifts.length ? selShifts.map(function(s) {
+                    var cl = getClientById(s.clientId);
+                    return '<div onclick="openShiftModal(\'' + s.id + '\')" class="p-2.5 rounded app-surface-elevated hover-chip cursor-pointer flex items-center justify-between text-xs">' +
+                        '<div><div class="font-semibold">' + escHtml(cl ? cl.name : 'Смена') + '</div><div class="text-[10px] text-muted">' + escHtml(s.startTime || '') + '–' + escHtml(s.endTime || '') + '</div></div>' +
+                        '<span class="font-bold text-amber-400">' + formatMoney(s.amount) + '</span></div>';
+                }).join('') : '<div class="text-xs text-muted py-4 text-center">На выбранный день смен нет</div>') +
+                '</div></div>';
+        }
+
+        function renderClientsTab() {
+            var clients = state.clients || [];
+            return '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">' +
+                (clients.length ? clients.map(function(c) {
+                    var cShifts = (state.shifts || []).filter(function(s) { return s.clientId === c.id; });
+                    var cSum = cShifts.reduce(function(a, s) { return a + (Number(s.amount) || 0); }, 0);
+                    return '<div onclick="openClientModal(\'' + c.id + '\')" class="p-4 app-surface hover-chip cursor-pointer space-y-1.5">' +
+                        '<div class="flex items-center justify-between"><span class="text-sm font-bold">' + escHtml(c.name) + '</span><span class="text-xs font-bold text-amber-400">' + formatMoney(c.rate) + '</span></div>' +
+                        (c.phone ? '<div class="text-xs text-muted">' + escHtml(c.phone) + '</div>' : '') +
+                        (c.note ? '<div class="text-[11px] text-muted">' + escHtml(c.note) + '</div>' : '') +
+                        '<div class="pt-1 text-[11px] text-muted">Смен: ' + cShifts.length + ' · Итого: ' + formatMoney(cSum) + '</div>' +
+                        '</div>';
+                }).join('') : '<div class="p-6 text-center text-xs text-muted app-surface col-span-full">Клиентов пока нет</div>') +
+                '</div>';
+        }
+
+        function renderShiftsView() {
+            var sub = state.shiftsSubView || 'list';
+            return '<div class="space-y-4">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-1 p-1 rounded-md app-surface">' +
+                '<button type="button" onclick="setShiftsSubView(\'list\')" class="px-3 py-1 rounded text-xs ' + (sub === 'list' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Список</button>' +
+                '<button type="button" onclick="setShiftsSubView(\'calendar\')" class="px-3 py-1 rounded text-xs ' + (sub === 'calendar' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Календарь</button>' +
+                '<button type="button" onclick="setShiftsSubView(\'clients\')" class="px-3 py-1 rounded text-xs ' + (sub === 'clients' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Клиенты</button>' +
+                '</div>' +
+                '<div class="flex items-center gap-2">' +
+                '<button type="button" onclick="openClientModal(null)" class="px-3 py-1.5 rounded-md app-surface hover-chip text-xs font-semibold">+ Клиент</button>' +
+                '<button type="button" onclick="openShiftModal(null, state.shiftsSelectedDate)" class="px-3 py-1.5 btn-accent text-xs font-bold">+ Смена</button>' +
+                '</div></div>' +
+                (sub === 'calendar' ? renderShiftsCalendarTab() : (sub === 'clients' ? renderClientsTab() : renderShiftsListTab())) +
+                '</div>';
+        }
+
+        function renderPlansView() {
+            var startISO = formatDateISO(new Date());
+            var days = [];
+            for (var i = 0; i < 14; i++) {
+                var iso = addDaysISO(startISO, i);
+                var dayTasks = (state.tasks || []).filter(function(t) { return t.date === iso; });
+                days.push('<div class="p-3.5 app-surface space-y-2">' +
+                    '<div class="flex items-center justify-between border-b border-subtle pb-2">' +
+                    '<span class="text-xs font-bold">' + escHtml(formatRuDate(iso)) + (i === 0 ? ' · Сегодня' : (i === 1 ? ' · Завтра' : '')) + '</span>' +
+                    '<button type="button" onclick="openTaskModal(null, \'' + iso + '\')" class="text-xs text-blue-400 font-bold">+ Задача</button>' +
+                    '</div>' +
+                    (dayTasks.length ? dayTasks.map(renderTaskCard).join('') : '<div class="text-[11px] text-muted">Задач не запланировано</div>') +
+                    '</div>');
+            }
+
+            return '<div class="space-y-4">' +
+                '<div class="flex items-center justify-between"><h1 class="text-lg font-bold">Планы на 14 дней</h1>' +
+                '<button type="button" onclick="openTaskModal(null, \'' + startISO + '\')" class="px-3 py-1.5 btn-accent text-xs font-bold">+ Новая задача</button></div>' +
+                '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + days.join('') + '</div>' +
+                '</div>';
+        }
+
+        function renderInboxView() {
+            var tasks = state.tasks || [];
+            var active = tasks.filter(function(t) { return t.status !== 'done'; });
+            var done = tasks.filter(function(t) { return t.status === 'done'; });
+
+            return '<div class="space-y-4">' +
+                '<div class="flex items-center justify-between"><h1 class="text-lg font-bold">Задачи</h1>' +
+                '<button type="button" onclick="openTaskModal(null, state.selectedDate)" class="px-3 py-1.5 btn-accent text-xs font-bold">+ Новая задача</button></div>' +
+                '<div class="space-y-2">' +
+                (active.length ? active.map(renderTaskCard).join('') : '<div class="p-6 text-center text-xs text-muted app-surface">Активных задач нет</div>') +
+                '</div>' +
+                (done.length ? (
+                    '<div class="space-y-2 pt-2"><div class="text-xs font-bold text-muted uppercase">Выполненные (' + done.length + ')</div>' +
+                    done.map(renderTaskCard).join('') + '</div>'
+                ) : '') +
+                '</div>';
+        }
+
+        window.selectProjectFilter = function(projId) {
+            state.selectedProjectId = projId || 'all';
+            state.activeView = 'projects';
+            saveState(true);
+        };
+
+        window.openProjectModal = function(presetParentId) {
+            var roots = (state.projects || []).filter(function(p) { return !p.parentId; });
+            var parentOpts = '<option value="">Основной проект</option>' + roots.map(function(r) {
+                return '<option value="' + escHtml(r.id) + '"' + (presetParentId === r.id ? ' selected' : '') + '>Подпроект: ' + escHtml(r.name) + '</option>';
+            }).join('');
+
+            var colorOpts = PROJECT_COLORS.map(function(col, idx) {
+                return '<button type="button" onclick="pickProjectColor(\'' + col + '\')" class="w-6 h-6 rounded ' + (idx === 0 ? 'ring-2 ring-white' : '') + '" style="background:' + col + '"></button>';
+            }).join('');
+
+            var html = '<div class="space-y-3">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Название проекта / подпроекта</label><input id="prm-name" type="text" placeholder="Например: Ремонт беседки" class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Уровень</label><select id="prm-parent" class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none">' + parentOpts + '</select></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Цвет</label><input id="prm-color" type="hidden" value="' + PROJECT_COLORS[0] + '"><div class="flex flex-wrap gap-2">' + colorOpts + '</div></div>' +
+                '<div class="pt-2 flex justify-end gap-2">' +
+                '<button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded app-surface-elevated hover-chip font-semibold">Отмена</button>' +
+                '<button type="button" onclick="saveProjectFromModal()" class="px-4 py-2 btn-accent font-bold">Создать</button>' +
+                '</div></div>';
+            openModal('Новый проект', html);
+        };
+
+        window.pickProjectColor = function(col) {
+            var inp = document.getElementById('prm-color');
+            if (inp) inp.value = col;
+        };
+
+        window.saveProjectFromModal = function() {
+            var name = (document.getElementById('prm-name').value || '').trim();
+            if (!name) {
+                showToast('Введите название проекта');
+                return;
+            }
+            var parentId = document.getElementById('prm-parent').value || null;
+            var color = document.getElementById('prm-color').value || '#3b82f6';
+            var newProj = { id: uid('proj'), name: name, color: color, parentId: parentId };
+            state.projects.push(newProj);
+            state.selectedProjectId = newProj.id;
+            closeModal();
+            saveState(true);
+            showToast('Проект добавлен');
+        };
+
+        window.deleteProjectById = function(projId) {
+            state.projects = (state.projects || []).filter(function(p) { return p.id !== projId && p.parentId !== projId; });
+            if (state.selectedProjectId === projId) state.selectedProjectId = 'all';
+            saveState(true);
+            showToast('Проект удалён');
+        };
+
+        function renderProjectsView() {
+            var roots = (state.projects || []).filter(function(p) { return !p.parentId; });
+            var sel = state.selectedProjectId || 'all';
+            var childIds = sel !== 'all' ? (state.projects || []).filter(function(sp) { return sp.parentId === sel; }).map(function(sp) { return sp.id; }) : [];
+            var filteredTasks = (state.tasks || []).filter(function(t) {
+                if (sel === 'all') return true;
+                return t.projectId === sel || childIds.indexOf(t.projectId) !== -1;
+            });
+
+            var treeHtml = '<button type="button" onclick="selectProjectFilter(\'all\')" class="w-full px-3 py-2 rounded text-xs text-left flex items-center justify-between ' +
+                (sel === 'all' ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '"><span>Все задачи</span><span class="text-muted">' + (state.tasks || []).length + '</span></button>';
+
+            roots.forEach(function(r) {
+                var rActive = sel === r.id;
+                var rCount = (state.tasks || []).filter(function(t) { return t.projectId === r.id; }).length;
+                treeHtml += '<div class="space-y-1">' +
+                    '<div class="flex items-center gap-1">' +
+                    '<button type="button" onclick="selectProjectFilter(\'' + r.id + '\')" class="flex-1 px-3 py-2 rounded text-xs text-left flex items-center justify-between ' +
+                    (rActive ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">' +
+                    '<span class="flex items-center gap-2 truncate"><span class="w-2 h-2 rounded-full shrink-0" style="background:' + escHtml(r.color) + '"></span><span class="truncate">' + escHtml(r.name) + '</span></span>' +
+                    '<span class="text-[11px] text-muted">' + rCount + '</span></button>' +
+                    '<button type="button" onclick="openProjectModal(\'' + r.id + '\')" title="Добавить подпроект" class="px-2 py-2 rounded app-surface-elevated hover-chip text-xs">+</button>' +
+                    '</div>';
+
+                var subs = (state.projects || []).filter(function(sp) { return sp.parentId === r.id; });
+                subs.forEach(function(s) {
+                    var sActive = sel === s.id;
+                    var sCount = (state.tasks || []).filter(function(t) { return t.projectId === s.id; }).length;
+                    treeHtml += '<div class="pl-5 flex items-center justify-between gap-1">' +
+                        '<button type="button" onclick="selectProjectFilter(\'' + s.id + '\')" class="flex-1 px-2.5 py-1.5 rounded text-xs text-left flex items-center justify-between ' +
+                        (sActive ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">' +
+                        '<span class="flex items-center gap-1.5 truncate"><span class="text-muted">↳</span><span class="w-2 h-2 rounded-full shrink-0" style="background:' + escHtml(s.color) + '"></span><span class="truncate">' + escHtml(s.name) + '</span></span>' +
+                        '<span class="text-[10px] text-muted">' + sCount + '</span></button>' +
+                        '<button type="button" onclick="deleteProjectById(\'' + s.id + '\')" title="Удалить подпроект" class="px-1.5 py-1.5 rounded text-muted hover:text-rose-400 text-xs">✕</button>' +
+                        '</div>';
+                });
+
+                treeHtml += '</div>';
+            });
+
+            var curProj = getProjectById(sel);
+
+            return '<div class="space-y-4">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<h1 class="text-lg font-bold">Проекты и подпроекты</h1>' +
+                '<div class="flex items-center gap-2">' +
+                '<button type="button" onclick="openProjectModal(null)" class="px-3 py-1.5 rounded-md app-surface hover-chip text-xs font-semibold">+ Проект</button>' +
+                '<button type="button" onclick="openTaskModal(null, state.selectedDate)" class="px-3 py-1.5 btn-accent text-xs font-bold">+ Задача</button>' +
+                '</div></div>' +
+
+                '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">' +
+                '<div class="lg:col-span-4 p-3 app-surface space-y-1.5">' + treeHtml + '</div>' +
+                '<div class="lg:col-span-8 p-4 app-surface space-y-2.5">' +
+                '<div class="flex items-center justify-between"><h2 class="text-sm font-bold">' + escHtml(curProj ? curProj.name : 'Все задачи') + '</h2>' +
+                (curProj && !curProj.parentId ? '<button type="button" onclick="openProjectModal(\'' + curProj.id + '\')" class="text-xs text-blue-400 hover:underline">+ Подпроект</button>' : '') +
+                '</div>' +
+                (filteredTasks.length ? filteredTasks.map(renderTaskCard).join('') : '<div class="py-6 text-center text-xs text-muted">В этом проекте задач нет</div>') +
+                '</div></div></div>';
+        }
+
+        window.toggleFinanceBlockCollapse = function(blockId) {
+            state.collapsedFinanceBlocks = state.collapsedFinanceBlocks || {};
+            state.collapsedFinanceBlocks[blockId] = !state.collapsedFinanceBlocks[blockId];
+            saveState(true);
+        };
+
+        window.setFinanceTab = function(tab) {
+            state.financeTab = tab;
+            saveState(true);
+        };
+
+        window.setFinancePeriod = function(period) {
+            state.financePeriod = period;
+            saveState(true);
+        };
+
+        window.setFinanceTypeFilter = function(tFilter) {
+            state.financeTypeFilter = tFilter;
+            saveState(true);
+        };
+
+        window.setFinanceAccountFilter = function(aFilter) {
+            state.financeAccountFilter = aFilter;
+            saveState(true);
+        };
+
+        window.openTransactionModal = function(presetType) {
+            var type = presetType || 'expense';
+            var accs = state.accounts || [];
+            var accOpts = accs.map(function(a) {
+                return '<option value="' + escHtml(a.id) + '">' + escHtml(a.name) + ' (' + formatMoney(getAccountBalance(a)) + ')</option>';
+            }).join('');
+
+            var cats = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+            var catOpts = cats.map(function(c) {
+                return '<option value="' + escHtml(c) + '">' + escHtml(c) + '</option>';
+            }).join('');
+
+            var html = '<div class="space-y-3">' +
+                '<div class="grid grid-cols-3 gap-1.5 p-1 rounded app-surface-elevated">' +
+                '<button type="button" id="trm-btn-expense" onclick="switchTrModalType(\'expense\')" class="py-1.5 rounded text-xs font-semibold ' + (type === 'expense' ? 'nav-pill-active' : 'text-muted') + '">Расход</button>' +
+                '<button type="button" id="trm-btn-income" onclick="switchTrModalType(\'income\')" class="py-1.5 rounded text-xs font-semibold ' + (type === 'income' ? 'nav-pill-active' : 'text-muted') + '">Доход</button>' +
+                '<button type="button" id="trm-btn-transfer" onclick="switchTrModalType(\'transfer\')" class="py-1.5 rounded text-xs font-semibold ' + (type === 'transfer' ? 'nav-pill-active' : 'text-muted') + '">Перевод</button>' +
+                '</div>' +
+
+                '<div class="grid grid-cols-2 gap-2">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Сумма</label><input id="trm-amount" type="number" placeholder="0" class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Дата</label><input id="trm-date" type="date" value="' + escHtml(formatDateISO(new Date())) + '" class="w-full px-2.5 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '</div>' +
+
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                '<div><label id="trm-acc-label" class="block text-[11px] text-muted mb-1">' + (type === 'transfer' ? 'Со счёта' : 'Счёт') + '</label>' +
+                '<select id="trm-account" class="w-full px-2.5 py-2 rounded app-surface-elevated text-xs outline-none">' + accOpts + '</select></div>' +
+
+                '<div id="trm-to-acc-wrap" class="' + (type === 'transfer' ? '' : 'hidden') + '"><label class="block text-[11px] text-muted mb-1">На счёт</label>' +
+                '<select id="trm-to-account" class="w-full px-2.5 py-2 rounded app-surface-elevated text-xs outline-none">' + accOpts + '</select></div>' +
+
+                '<div id="trm-cat-wrap" class="' + (type === 'transfer' ? 'hidden' : '') + '"><label class="block text-[11px] text-muted mb-1">Категория</label>' +
+                '<select id="trm-category" class="w-full px-2.5 py-2 rounded app-surface-elevated text-xs outline-none">' + catOpts + '</select></div>' +
+                '</div>' +
+
+                '<div><label class="block text-[11px] text-muted mb-1">Заметка</label><input id="trm-note" type="text" placeholder="Комментарий к операции..." class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<input id="trm-type" type="hidden" value="' + escHtml(type) + '">' +
+
+                '<div class="pt-2 flex justify-end gap-2">' +
+                '<button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded app-surface-elevated hover-chip font-semibold">Отмена</button>' +
+                '<button type="button" onclick="saveTransactionFromModal()" class="px-4 py-2 btn-accent font-bold">Сохранить</button>' +
+                '</div></div>';
+
+            openModal('Новая операция', html);
+        };
+
+        window.switchTrModalType = function(type) {
+            var hid = document.getElementById('trm-type');
+            if (hid) hid.value = type;
+            ['expense', 'income', 'transfer'].forEach(function(k) {
+                var btn = document.getElementById('trm-btn-' + k);
+                if (btn) btn.className = 'py-1.5 rounded text-xs font-semibold ' + (k === type ? 'nav-pill-active' : 'text-muted');
+            });
+            var toWrap = document.getElementById('trm-to-acc-wrap');
+            var catWrap = document.getElementById('trm-cat-wrap');
+            var accLbl = document.getElementById('trm-acc-label');
+            var catSel = document.getElementById('trm-category');
+            if (toWrap) toWrap.classList.toggle('hidden', type !== 'transfer');
+            if (catWrap) catWrap.classList.toggle('hidden', type === 'transfer');
+            if (accLbl) accLbl.textContent = type === 'transfer' ? 'Со счёта' : 'Счёт';
+            if (catSel && type !== 'transfer') {
+                var list = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+                catSel.innerHTML = list.map(function(c) { return '<option value="' + escHtml(c) + '">' + escHtml(c) + '</option>'; }).join('');
+            }
+        };
+
+        window.saveTransactionFromModal = function() {
+            var type = (document.getElementById('trm-type') && document.getElementById('trm-type').value) || 'expense';
+            var amount = Number(document.getElementById('trm-amount').value) || 0;
+            if (amount <= 0) {
+                showToast('Введите сумму больше нуля');
+                return;
+            }
+            var date = document.getElementById('trm-date').value || formatDateISO(new Date());
+            var accountId = document.getElementById('trm-account').value;
+            var toAccountId = type === 'transfer' ? document.getElementById('trm-to-account').value : '';
+            if (type === 'transfer' && accountId === toAccountId) {
+                showToast('Выберите два разных счёта');
+                return;
+            }
+            var category = type === 'transfer' ? 'Перевод между счетами' : (document.getElementById('trm-category').value || 'Прочее');
+            var note = (document.getElementById('trm-note').value || '').trim();
+
+            state.transactions.unshift({
+                id: uid('tr'),
+                type: type,
+                amount: amount,
+                category: category,
+                accountId: accountId,
+                toAccountId: toAccountId,
+                date: date,
+                note: note
+            });
+
+            closeModal();
+            saveState(true);
+            showToast('Операция сохранена');
+        };
+
+        window.deleteTransactionById = function(trId) {
+            state.transactions = (state.transactions || []).filter(function(t) { return t.id !== trId; });
+            saveState(true);
+            showToast('Операция удалена');
+        };
+
+        window.openAccountModal = function() {
+            var html = '<div class="space-y-3">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Название счёта</label><input id="acm-name" type="text" placeholder="Например: Вклад или Карта мир" class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div class="grid grid-cols-2 gap-2">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Тип</label><select id="acm-type" class="w-full px-2.5 py-2 rounded app-surface-elevated text-xs outline-none">' +
+                '<option value="card">Банковская карта</option><option value="cash">Наличные</option><option value="savings">Накопительный счёт</option></select></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Начальный остаток</label><input id="acm-bal" type="number" value="0" class="w-full px-2.5 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '</div>' +
+                '<div class="pt-2 flex justify-end gap-2">' +
+                '<button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded app-surface-elevated hover-chip font-semibold">Отмена</button>' +
+                '<button type="button" onclick="saveAccountFromModal()" class="px-4 py-2 btn-accent font-bold">Добавить</button>' +
+                '</div></div>';
+            openModal('Новый счёт', html);
+        };
+
+        window.saveAccountFromModal = function() {
+            var name = (document.getElementById('acm-name').value || '').trim();
+            if (!name) {
+                showToast('Введите название счёта');
+                return;
+            }
+            state.accounts.push({
+                id: uid('acc'),
+                name: name,
+                type: document.getElementById('acm-type').value || 'card',
+                initialBalance: Number(document.getElementById('acm-bal').value) || 0
+            });
+            closeModal();
+            saveState(true);
+            showToast('Счёт добавлен');
+        };
+
+        window.setCategoryBudgetLimit = function(cat) {
+            var cur = (state.categoryBudgets && state.categoryBudgets[cat]) || 0;
+            var html = '<div class="space-y-3">' +
+                '<div class="text-xs text-muted">Месячный лимит для категории <b class="text-main">' + escHtml(cat) + '</b></div>' +
+                '<input id="cbm-val" type="number" value="' + escHtml(cur) + '" class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none">' +
+                '<div class="flex justify-end gap-2">' +
+                '<button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded app-surface-elevated hover-chip font-semibold">Отмена</button>' +
+                '<button type="button" onclick="saveCategoryBudgetLimit(\'' + escHtml(cat) + '\')" class="px-4 py-2 btn-accent font-bold">Сохранить</button>' +
+                '</div></div>';
+            openModal('Лимит бюджета', html);
+        };
+
+        window.saveCategoryBudgetLimit = function(cat) {
+            var val = Math.max(0, Number(document.getElementById('cbm-val').value) || 0);
+            state.categoryBudgets = state.categoryBudgets || {};
+            state.categoryBudgets[cat] = val;
+            closeModal();
+            saveState(true);
+            showToast('Лимит сохранён');
+        };
+
+        window.addDebtFromFinance = function() {
+            var person = (document.getElementById('df-person').value || '').trim();
+            var amount = Number(document.getElementById('df-amount').value) || 0;
+            var direction = document.getElementById('df-dir').value || 'owed_to_me';
+            if (!person || amount <= 0) {
+                showToast('Укажите имя и сумму');
+                return;
+            }
+            state.debts.unshift({
+                id: uid('db'),
+                direction: direction,
+                person: person,
+                amount: amount,
+                date: formatDateISO(new Date()),
+                note: '',
+                closed: false
+            });
+            saveState(true);
+            showToast('Запись о долге добавлена');
+        };
+
+        window.toggleDebtClosed = function(debtId) {
+            state.debts = (state.debts || []).map(function(d) {
+                if (d.id === debtId) return Object.assign({}, d, { closed: !d.closed });
+                return d;
+            });
+            saveState(true);
+        };
+
+        window.deleteDebtById = function(debtId) {
+            state.debts = (state.debts || []).filter(function(d) { return d.id !== debtId; });
+            saveState(true);
+        };
+
+        window.setBudgetPreset = function(preset) {
+            state.budgetPreset = preset;
+            saveState(true);
+        };
+
+        window.updateCustomBudgetIncome = function(val) {
+            state.customBudgetIncome = Math.max(0, Number(val) || 0);
+            saveState(true);
+        };
+
+        window.transferRecommendedToGoal = function(amount) {
+            var amt = Math.round(Number(amount) || 0);
+            var sel = document.getElementById('smart-goal-select');
+            var goalId = sel ? sel.value : '';
+            if (amt <= 0 || !goalId) {
+                showToast('Выберите цель и сумму больше нуля');
+                return;
+            }
+            var idx = (state.goals || []).findIndex(function(g) { return g.id === goalId; });
+            if (idx === -1) return;
+            state.goals[idx].currentAmount = (Number(state.goals[idx].currentAmount) || 0) + amt;
+            state.transactions.unshift({
+                id: uid('tr'),
+                type: 'expense',
+                amount: amt,
+                category: 'Накопления',
+                accountId: (state.accounts[0] && state.accounts[0].id) || 'acc_card',
+                date: formatDateISO(new Date()),
+                note: 'В копилку: ' + state.goals[idx].title
+            });
+            saveState(true);
+            showToast('Переведено ' + formatMoney(amt) + ' в цель «' + state.goals[idx].title + '»');
+        };
+
+        function buildExpenseStructureHtml(period) {
+            var expenses = (state.transactions || []).filter(function(tr) {
+                return tr.type === 'expense' && isTransactionInPeriod(tr, period);
+            });
+            var total = expenses.reduce(function(a, t) { return a + (Number(t.amount) || 0); }, 0);
+            var map = {};
+            expenses.forEach(function(t) {
+                var c = t.category || 'Прочее';
+                map[c] = (map[c] || 0) + (Number(t.amount) || 0);
+            });
+            var keys = Object.keys(map).sort(function(a, b) { return map[b] - map[a]; });
+            if (!keys.length || total <= 0) {
+                return '<div class="py-6 text-center text-xs text-muted">Расходов за выбранный период нет</div>';
+            }
+
+            var palette = ['#ec4899', '#f97316', '#3b82f6', '#10b981', '#8b5cf6', '#06b6d4', '#ef4444', '#84cc16'];
+            var accDeg = 0;
+            var gradParts = keys.map(function(k, i) {
+                var deg = (map[k] / total) * 360;
+                var start = accDeg;
+                accDeg += deg;
+                return palette[i % palette.length] + ' ' + start.toFixed(1) + 'deg ' + accDeg.toFixed(1) + 'deg';
+            });
+
+            return '<div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">' +
+                '<div class="sm:col-span-5 flex items-center justify-center">' +
+                '<div class="w-36 h-36 rounded-full flex items-center justify-center" style="background:conic-gradient(' + gradParts.join(', ') + ')">' +
+                '<div class="w-20 h-20 rounded-full flex flex-col items-center justify-center text-center px-1" style="background:var(--bg-surface)">' +
+                '<span class="text-[9px] text-muted">Расходы</span>' +
+                '<span class="text-[11px] font-bold truncate max-w-full">' + formatMoney(total) + '</span>' +
+                '</div></div></div>' +
+                '<div class="sm:col-span-7 space-y-1.5">' +
+                keys.map(function(k, i) {
+                    var pct = Math.round((map[k] / total) * 100);
+                    return '<div class="flex items-center justify-between text-xs p-2 rounded-lg app-surface-elevated">' +
+                        '<span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + palette[i % palette.length] + '"></span><span class="truncate">' + escHtml(k) + '</span></span>' +
+                        '<span class="font-semibold shrink-0">' + formatMoney(map[k]) + ' <span class="text-muted">(' + pct + '%)</span></span></div>';
+                }).join('') +
+                '</div></div>';
+        }
+
+        function buildYearlyDynamicsHtml() {
+            var year = new Date().getFullYear();
+            var mNames = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+            var incByM = new Array(12).fill(0);
+            var expByM = new Array(12).fill(0);
+
+            (state.transactions || []).forEach(function(tr) {
+                var d = tr.date || '';
+                if (Number(d.slice(0, 4)) === year) {
+                    var mIdx = Number(d.slice(5, 7)) - 1;
+                    if (mIdx >= 0 && mIdx < 12) {
+                        if (tr.type === 'income') incByM[mIdx] += Number(tr.amount) || 0;
+                        if (tr.type === 'expense') expByM[mIdx] += Number(tr.amount) || 0;
+                    }
+                }
+            });
+
+            var maxVal = Math.max(1, Math.max.apply(null, incByM.concat(expByM)));
+            var totalInc = incByM.reduce(function(a, b) { return a + b; }, 0);
+            var totalExp = expByM.reduce(function(a, b) { return a + b; }, 0);
+
+            return '<div class="space-y-3">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">' +
+                '<span>Доходы за ' + year + ': <strong class="text-emerald-400">+' + formatMoney(totalInc) + '</strong></span>' +
+                '<span>Расходы за ' + year + ': <strong class="text-rose-400">-' + formatMoney(totalExp) + '</strong></span>' +
+                '<span>Итог: <strong class="' + ((totalInc - totalExp) >= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' + formatMoney(totalInc - totalExp) + '</strong></span>' +
+                '</div>' +
+                '<div class="grid grid-cols-6 sm:grid-cols-12 gap-2 items-end h-36 pt-4">' +
+                mNames.map(function(mn, i) {
+                    var hInc = Math.max(4, Math.round((incByM[i] / maxVal) * 90));
+                    var hExp = Math.max(4, Math.round((expByM[i] / maxVal) * 90));
+                    return '<div class="flex flex-col items-center gap-1 h-full justify-end" title="' + mn + ': +' + formatMoney(incByM[i]) + ' / -' + formatMoney(expByM[i]) + '">' +
+                        '<div class="flex items-end gap-0.5 h-24">' +
+                        '<div class="w-2 rounded-t bg-emerald-400" style="height:' + hInc + 'px"></div>' +
+                        '<div class="w-2 rounded-t bg-rose-400" style="height:' + hExp + 'px"></div>' +
+                        '</div>' +
+                        '<span class="text-[10px] text-muted">' + mn + '</span></div>';
+                }).join('') +
+                '</div></div>';
+        }
+
+        function buildSmartAllocatorHtml(periodIncome) {
+            var baseIncome = (Number(state.customBudgetIncome) > 0) ? Number(state.customBudgetIncome) : periodIncome;
+            var preset = state.budgetPreset || '50_30_20';
+            var ratios = preset === '60_20_20' ? [0.6, 0.2, 0.2] : (preset === '70_10_20' ? [0.7, 0.1, 0.2] : [0.5, 0.3, 0.2]);
+            var needAmt = Math.round(baseIncome * ratios[0]);
+            var wantAmt = Math.round(baseIncome * ratios[1]);
+            var saveAmt = Math.round(baseIncome * ratios[2]);
+
+            var goalOptions = (state.goals || []).map(function(g) {
+                return '<option value="' + escHtml(g.id) + '">' + escHtml(g.title) + ' (' + formatMoney(g.currentAmount) + ' / ' + formatMoney(g.targetAmount) + ')</option>';
+            }).join('');
+
+            return '<div class="space-y-3">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-1">' +
+                '<button type="button" onclick="setBudgetPreset(\'50_30_20\')" class="px-2.5 py-1 rounded text-xs ' + (preset === '50_30_20' ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">50 / 30 / 20</button>' +
+                '<button type="button" onclick="setBudgetPreset(\'60_20_20\')" class="px-2.5 py-1 rounded text-xs ' + (preset === '60_20_20' ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">60 / 20 / 20</button>' +
+                '<button type="button" onclick="setBudgetPreset(\'70_10_20\')" class="px-2.5 py-1 rounded text-xs ' + (preset === '70_10_20' ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">70 / 10 / 20</button>' +
+                '</div>' +
+                '<div class="flex items-center gap-2 text-xs">' +
+                '<span class="text-muted">База:</span>' +
+                '<input type="number" value="' + (Number(state.customBudgetIncome) > 0 ? escHtml(state.customBudgetIncome) : '') + '" placeholder="' + Math.round(periodIncome) + '" onchange="updateCustomBudgetIncome(this.value)" class="w-28 px-2 py-1 rounded app-surface-elevated text-xs outline-none">' +
+                '</div></div>' +
+
+                '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">' +
+                '<div class="p-3 app-surface-elevated"><div class="text-[11px] text-muted">Обязательные (' + Math.round(ratios[0] * 100) + '%)</div><div class="text-base font-bold mt-0.5">' + formatMoney(needAmt) + '</div></div>' +
+                '<div class="p-3 app-surface-elevated"><div class="text-[11px] text-muted">Личные (' + Math.round(ratios[1] * 100) + '%)</div><div class="text-base font-bold mt-0.5">' + formatMoney(wantAmt) + '</div></div>' +
+                '<div class="p-3 app-surface-elevated"><div class="text-[11px] text-muted">В копилку (' + Math.round(ratios[2] * 100) + '%)</div><div class="text-base font-bold text-blue-400 mt-0.5">' + formatMoney(saveAmt) + '</div></div>' +
+                '</div>' +
+
+                (goalOptions ? (
+                    '<div class="flex flex-wrap items-center gap-2 pt-1">' +
+                    '<select id="smart-goal-select" class="flex-1 min-w-[180px] px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none">' + goalOptions + '</select>' +
+                    '<button type="button" onclick="transferRecommendedToGoal(' + saveAmt + ')" class="px-3 py-1.5 btn-accent text-xs font-bold">→ В копилку (' + formatMoney(saveAmt) + ')</button>' +
+                    '</div>'
+                ) : '') +
+                '</div>';
+        }
+
+        function wrapCollapsibleBlock(blockId, title, summaryText, bodyHtml) {
+            var isCollapsed = !!(state.collapsedFinanceBlocks && state.collapsedFinanceBlocks[blockId]);
+            return '<div class="p-4 app-surface space-y-3">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2 min-w-0">' +
+                '<h2 class="text-sm font-bold truncate">' + escHtml(title) + '</h2>' +
+                (summaryText ? '<span class="text-xs text-muted truncate">' + escHtml(summaryText) + '</span>' : '') +
+                '</div>' +
+                '<button type="button" onclick="toggleFinanceBlockCollapse(\'' + blockId + '\')" class="px-2 py-0.5 rounded app-surface-elevated hover-chip text-xs font-bold">' + (isCollapsed ? '▸' : '▾') + '</button>' +
+                '</div>' +
+                (isCollapsed ? '' : bodyHtml) +
+                '</div>';
+        }
+
+        function renderFinanceView() {
+            var period = state.financePeriod || 'month';
+            var fin = computeFinanceTotals(period);
+            var tab = state.financeTab || 'transactions';
+            var tFilter = state.financeTypeFilter || 'all';
+            var aFilter = state.financeAccountFilter || 'all';
+
+            var headerBlock = '<div class="p-4 app-surface space-y-3">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div><h1 class="text-lg font-bold">Финансы</h1><p class="text-xs text-muted">Счета, переводы, статистика, бюджеты и долги</p></div>' +
+                '<div class="flex flex-wrap items-center gap-1 p-1 rounded-md app-surface-elevated">' +
+                '<button type="button" onclick="setFinancePeriod(\'today\')" class="px-2.5 py-1 rounded text-xs ' + (period === 'today' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Сегодня</button>' +
+                '<button type="button" onclick="setFinancePeriod(\'month\')" class="px-2.5 py-1 rounded text-xs ' + (period === 'month' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Этот месяц</button>' +
+                '<button type="button" onclick="setFinancePeriod(\'year\')" class="px-2.5 py-1 rounded text-xs ' + (period === 'year' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Год</button>' +
+                '<button type="button" onclick="setFinancePeriod(\'all\')" class="px-2.5 py-1 rounded text-xs ' + (period === 'all' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Всё время</button>' +
+                '</div></div>' +
+
+                '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+                '<button type="button" onclick="setFinanceTab(\'transactions\'); setFinanceTypeFilter(\'all\');" class="p-3.5 app-surface-elevated hover-chip text-left ' + (tab === 'transactions' && tFilter === 'all' ? 'ring-1 ring-blue-500' : '') + '">' +
+                '<div class="text-xs text-muted">Баланс периода</div>' +
+                '<div class="text-lg font-bold mt-1 ' + (fin.balance >= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' + (fin.balance >= 0 ? '+' : '') + formatMoney(fin.balance) + '</div></button>' +
+
+                '<button type="button" onclick="setFinanceTab(\'transactions\'); setFinanceTypeFilter(\'income\');" class="p-3.5 app-surface-elevated hover-chip text-left ' + (tab === 'transactions' && tFilter === 'income' ? 'ring-1 ring-emerald-500' : '') + '">' +
+                '<div class="text-xs text-muted">Доходы</div>' +
+                '<div class="text-lg font-bold text-emerald-400 mt-1">+' + formatMoney(fin.income) + '</div></button>' +
+
+                '<button type="button" onclick="setFinanceTab(\'transactions\'); setFinanceTypeFilter(\'expense\');" class="p-3.5 app-surface-elevated hover-chip text-left ' + (tab === 'transactions' && tFilter === 'expense' ? 'ring-1 ring-rose-500' : '') + '">' +
+                '<div class="text-xs text-muted">Расходы</div>' +
+                '<div class="text-lg font-bold text-rose-400 mt-1">-' + formatMoney(fin.expense) + '</div></button>' +
+                '</div>' +
+
+                '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
+                '<div class="flex flex-wrap items-center gap-1 p-1 rounded-md app-surface-elevated">' +
+                '<button type="button" onclick="setFinanceTab(\'transactions\')" class="px-2.5 py-1 rounded text-xs ' + (tab === 'transactions' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Транзакции</button>' +
+                '<button type="button" onclick="setFinanceTab(\'stats\')" class="px-2.5 py-1 rounded text-xs ' + (tab === 'stats' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Статистика</button>' +
+                '<button type="button" onclick="setFinanceTab(\'accounts\')" class="px-2.5 py-1 rounded text-xs ' + (tab === 'accounts' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Счета</button>' +
+                '<button type="button" onclick="setFinanceTab(\'budgets\')" class="px-2.5 py-1 rounded text-xs ' + (tab === 'budgets' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Бюджеты</button>' +
+                '<button type="button" onclick="setFinanceTab(\'debts\')" class="px-2.5 py-1 rounded text-xs ' + (tab === 'debts' ? 'nav-pill-active' : 'text-muted hover-chip') + '">Долги</button>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5">' +
+                '<button type="button" onclick="openTransactionModal(\'expense\')" class="px-3 py-1.5 btn-accent text-xs font-bold">+ Операция</button>' +
+                '<button type="button" onclick="openTransactionModal(\'transfer\')" class="px-3 py-1.5 rounded-md app-surface-elevated hover-chip text-xs font-semibold">⇄ Перевод</button>' +
+                '</div></div></div>';
+
+            var tabContentHtml = '';
+
+            if (tab === 'transactions') {
+                var txList = (state.transactions || []).filter(function(tr) {
+                    if (tFilter !== 'all' && tr.type !== tFilter) return false;
+                    if (aFilter !== 'all' && tr.accountId !== aFilter && tr.toAccountId !== aFilter) return false;
+                    return true;
+                });
+
+                var txBody = '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+                    '<div class="flex flex-wrap gap-1">' +
+                    '<button type="button" onclick="setFinanceTypeFilter(\'all\')" class="px-2.5 py-1 rounded text-xs ' + (tFilter === 'all' ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">Все</button>' +
+                    '<button type="button" onclick="setFinanceTypeFilter(\'income\')" class="px-2.5 py-1 rounded text-xs ' + (tFilter === 'income' ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">Доходы</button>' +
+                    '<button type="button" onclick="setFinanceTypeFilter(\'expense\')" class="px-2.5 py-1 rounded text-xs ' + (tFilter === 'expense' ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">Расходы</button>' +
+                    '<button type="button" onclick="setFinanceTypeFilter(\'transfer\')" class="px-2.5 py-1 rounded text-xs ' + (tFilter === 'transfer' ? 'nav-pill-active' : 'app-surface-elevated hover-chip') + '">Переводы</button>' +
+                    '</div>' +
+                    '<select onchange="setFinanceAccountFilter(this.value)" class="px-2.5 py-1 rounded app-surface-elevated text-xs outline-none">' +
+                    '<option value="all"' + (aFilter === 'all' ? ' selected' : '') + '>Все счета</option>' +
+                    (state.accounts || []).map(function(a) {
+                        return '<option value="' + escHtml(a.id) + '"' + (aFilter === a.id ? ' selected' : '') + '>' + escHtml(a.name) + '</option>';
+                    }).join('') +
+                    '</select></div>' +
+                    '<div class="space-y-1.5">' +
+                    (txList.length ? txList.map(function(tr) {
+                        var acc = getAccountById(tr.accountId);
+                        var toAcc = getAccountById(tr.toAccountId);
+                        var isInc = tr.type === 'income';
+                        var isTr = tr.type === 'transfer';
+                        var accLabel = isTr ? ((acc ? acc.name : '') + ' → ' + (toAcc ? toAcc.name : '')) : (acc ? acc.name : '');
+                        return '<div class="p-2.5 rounded app-surface-elevated flex items-center justify-between gap-2 text-xs">' +
+                            '<div class="min-w-0"><div class="font-semibold truncate">' + escHtml(tr.note || tr.category) + '</div>' +
+                            '<div class="text-[10px] text-muted">' + escHtml(tr.category) + (accLabel ? ' · ' + escHtml(accLabel) : '') + ' · ' + escHtml(formatRuDate(tr.date)) + '</div></div>' +
+                            '<div class="flex items-center gap-2 shrink-0">' +
+                            '<span class="font-bold ' + (isInc ? 'text-emerald-400' : (isTr ? 'text-blue-400' : 'text-rose-400')) + '">' + (isInc ? '+' : (isTr ? '⇄ ' : '-')) + formatMoney(tr.amount) + '</span>' +
+                            '<button type="button" onclick="deleteTransactionById(\'' + tr.id + '\')" class="text-muted hover:text-rose-400 px-1">✕</button>' +
+                            '</div></div>';
+                    }).join('') : '<div class="py-6 text-center text-xs text-muted">Операций по фильтру нет</div>') +
+                    '</div>';
+
+                tabContentHtml = '<div class="space-y-4">' +
+                    wrapCollapsibleBlock('fin_tx', 'История операций', txList.length + ' записей', txBody) +
+                    wrapCollapsibleBlock('fin_struct', 'Структура расходов', 'По категориям', buildExpenseStructureHtml(period)) +
+                    wrapCollapsibleBlock('fin_year', 'Годовая динамика (Доходы и Расходы)', 'По месяцам текущего года', buildYearlyDynamicsHtml()) +
+                    '</div>';
+            } else if (tab === 'stats') {
+                tabContentHtml = '<div class="space-y-4">' +
+                    wrapCollapsibleBlock('fin_struct_tab', 'Структура расходов', 'Распределение трат', buildExpenseStructureHtml(period)) +
+                    wrapCollapsibleBlock('fin_year_tab', 'Годовая динамика (Доходы и Расходы)', 'Сравнение по месяцам', buildYearlyDynamicsHtml()) +
+                    '</div>';
+            } else if (tab === 'accounts') {
+                var accs = state.accounts || [];
+                var totalBal = accs.reduce(function(sum, a) { return sum + getAccountBalance(a); }, 0);
+                var accCards = '<div class="flex items-center justify-between mb-3">' +
+                    '<div class="text-xs text-muted">Общий остаток по счетам: <strong class="text-main">' + formatMoney(totalBal) + '</strong></div>' +
+                    '<button type="button" onclick="openAccountModal()" class="px-3 py-1.5 btn-accent text-xs font-bold">+ Счёт</button></div>' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+                    accs.map(function(a) {
+                        var bal = getAccountBalance(a);
+                        return '<div onclick="setFinanceAccountFilter(\'' + a.id + '\'); setFinanceTab(\'transactions\');" class="p-3.5 rounded app-surface-elevated hover-chip cursor-pointer space-y-1">' +
+                            '<div class="text-xs font-bold">' + escHtml(a.name) + '</div>' +
+                            '<div class="text-base font-bold ' + (bal >= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' + formatMoney(bal) + '</div>' +
+                            '<div class="text-[10px] text-muted">Нажмите для фильтра операций</div></div>';
+                    }).join('') + '</div>';
+                tabContentHtml = wrapCollapsibleBlock('fin_acc', 'Счета и карты', accs.length + ' счетов', accCards);
+            } else if (tab === 'budgets') {
+                var monthExpensesByCat = {};
+                (state.transactions || []).forEach(function(tr) {
+                    if (tr.type === 'expense' && isTransactionInPeriod(tr, 'month')) {
+                        var c = tr.category || 'Прочее';
+                        monthExpensesByCat[c] = (monthExpensesByCat[c] || 0) + (Number(tr.amount) || 0);
+                    }
+                });
+
+                var catRows = EXPENSE_CATEGORIES.map(function(c) {
+                    var lim = Number((state.categoryBudgets && state.categoryBudgets[c]) || 0);
+                    var spent = Number(monthExpensesByCat[c] || 0);
+                    var pct = lim > 0 ? Math.min(100, Math.round((spent / lim) * 100)) : 0;
+                    return '<div class="p-3 rounded app-surface-elevated space-y-1.5">' +
+                        '<div class="flex items-center justify-between text-xs">' +
+                        '<span class="font-semibold">' + escHtml(c) + '</span>' +
+                        '<div class="flex items-center gap-2">' +
+                        '<span class="text-muted">' + formatMoney(spent) + ' / ' + (lim > 0 ? formatMoney(lim) : 'без лимита') + '</span>' +
+                        '<button type="button" onclick="setCategoryBudgetLimit(\'' + escHtml(c) + '\')" class="text-blue-400 hover:underline text-[11px]">Лимит</button>' +
+                        '</div></div>' +
+                        (lim > 0 ? '<div class="w-full h-1.5 rounded bg-slate-800 overflow-hidden"><div class="h-full ' + (spent > lim ? 'bg-rose-500' : 'bg-blue-500') + '" style="width:' + pct + '%"></div></div>' : '') +
+                        '</div>';
+                }).join('');
+
+                tabContentHtml = '<div class="space-y-4">' +
+                    wrapCollapsibleBlock('fin_smart', 'Умное распределение доходов и накоплений', 'Правило бюджета и перевод в копилку', buildSmartAllocatorHtml(fin.income)) +
+                    wrapCollapsibleBlock('fin_cat_lim', 'Лимиты по категориям (месяц)', '', '<div class="space-y-2">' + catRows + '</div>') +
+                    '</div>';
+            } else if (tab === 'debts') {
+                var debts = state.debts || [];
+                var owedToMe = debts.filter(function(d) { return !d.closed && d.direction === 'owed_to_me'; }).reduce(function(a, d) { return a + (Number(d.amount) || 0); }, 0);
+                var iOwe = debts.filter(function(d) { return !d.closed && d.direction === 'i_owe'; }).reduce(function(a, d) { return a + (Number(d.amount) || 0); }, 0);
+
+                var debtBody = '<div class="grid grid-cols-2 gap-3 mb-3">' +
+                    '<div class="p-3 rounded app-surface-elevated"><div class="text-[11px] text-muted">Мне должны</div><div class="text-base font-bold text-emerald-400 mt-0.5">' + formatMoney(owedToMe) + '</div></div>' +
+                    '<div class="p-3 rounded app-surface-elevated"><div class="text-[11px] text-muted">Я должен</div><div class="text-base font-bold text-rose-400 mt-0.5">' + formatMoney(iOwe) + '</div></div>' +
+                    '</div>' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-3">' +
+                    '<select id="df-dir" class="px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none"><option value="owed_to_me">Мне должны</option><option value="i_owe">Я должен</option></select>' +
+                    '<input id="df-person" type="text" placeholder="Имя / организация" class="px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none">' +
+                    '<input id="df-amount" type="number" placeholder="Сумма" class="px-2.5 py-1.5 rounded app-surface-elevated text-xs outline-none">' +
+                    '<button type="button" onclick="addDebtFromFinance()" class="px-3 py-1.5 btn-accent text-xs font-bold">+ Добавить</button>' +
+                    '</div>' +
+                    '<div class="space-y-1.5">' +
+                    (debts.length ? debts.map(function(d) {
+                        return '<div class="p-2.5 rounded app-surface-elevated flex items-center justify-between gap-2 text-xs">' +
+                            '<div class="flex items-center gap-2 min-w-0">' +
+                            '<button type="button" onclick="toggleDebtClosed(\'' + d.id + '\')" class="task-check-box ' + (d.closed ? 'checked' : '') + '">' + (d.closed ? '✓' : '') + '</button>' +
+                            '<div class="min-w-0"><div class="font-semibold ' + (d.closed ? 'line-through text-muted' : '') + '">' + escHtml(d.person) + '</div>' +
+                            '<div class="text-[10px] text-muted">' + (d.direction === 'owed_to_me' ? 'Мне должны' : 'Я должен') + (d.note ? ' · ' + escHtml(d.note) : '') + '</div></div></div>' +
+                            '<div class="flex items-center gap-2 shrink-0">' +
+                            '<span class="font-bold ' + (d.direction === 'owed_to_me' ? 'text-emerald-400' : 'text-rose-400') + '">' + formatMoney(d.amount) + '</span>' +
+                            '<button type="button" onclick="deleteDebtById(\'' + d.id + '\')" class="text-muted hover:text-rose-400 px-1">✕</button>' +
+                            '</div></div>';
+                    }).join('') : '<div class="py-4 text-center text-xs text-muted">Долгов нет</div>') +
+                    '</div>';
+
+                tabContentHtml = wrapCollapsibleBlock('fin_debts', 'Долги и расчёты', '', debtBody);
+            }
+
+            return '<div class="space-y-4">' + headerBlock + tabContentHtml + '</div>';
+        }
+
+        var __goalPhotoDraft = '';
+
+        window.openGoalModal = function(goalId) {
+            var g = goalId ? (state.goals || []).find(function(item) { return item.id === goalId; }) : null;
+            __goalPhotoDraft = g ? (g.photoData || '') : '';
+            var curPlace = g ? (g.storagePlace || 'Сбербанк') : 'Сбербанк';
+            var isCustomPlace = STORAGE_PLACES.indexOf(curPlace) === -1;
+
+            var placeOpts = STORAGE_PLACES.map(function(p) {
+                var selected = (!isCustomPlace && curPlace === p) || (isCustomPlace && p === 'Свой вариант');
+                return '<option value="' + escHtml(p) + '"' + (selected ? ' selected' : '') + '>' + escHtml(p) + '</option>';
+            }).join('');
+
+            var html = '<div class="space-y-3">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Название цели</label><input id="gm-title" type="text" value="' + escHtml(g ? g.title : '') + '" placeholder="Например: Новый автомобиль" class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+
+                '<div class="grid grid-cols-2 gap-2">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Целевая сумма</label><input id="gm-target" type="number" value="' + escHtml(g ? g.targetAmount : 100000) + '" class="w-full px-2.5 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Уже накоплено</label><input id="gm-current" type="number" value="' + escHtml(g ? g.currentAmount : 0) + '" class="w-full px-2.5 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '</div>' +
+
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                '<div><label class="block text-[11px] text-muted mb-1">Где копятся деньги</label>' +
+                '<select id="gm-place" onchange="onGoalPlaceChange(this.value)" class="w-full px-2.5 py-2 rounded app-surface-elevated text-xs outline-none">' + placeOpts + '</select></div>' +
+                '<div><label class="block text-[11px] text-muted mb-1">Дата цели</label><input id="gm-deadline" type="date" value="' + escHtml(g ? g.deadline : '') + '" class="w-full px-2.5 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+                '</div>' +
+
+                '<div id="gm-custom-place-wrap" class="' + (isCustomPlace ? '' : 'hidden') + '">' +
+                '<label class="block text-[11px] text-muted mb-1">Своё место хранения</label>' +
+                '<input id="gm-custom-place" type="text" value="' + escHtml(isCustomPlace ? curPlace : '') + '" placeholder="Укажите банк, счёт или место..." class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+
+                '<div class="p-3 app-surface-elevated space-y-2">' +
+                '<div class="flex items-center justify-between">' +
+                '<span class="text-[11px] font-bold">Фотография цели</span>' +
+                '<label class="px-2.5 py-1 rounded btn-accent text-[11px] font-bold cursor-pointer">Загрузить фото<input type="file" accept="image/*" onchange="onGoalPhotoUpload(event)" class="hidden"></label>' +
+                '</div>' +
+                '<div id="gm-photo-preview" class="flex items-center gap-3">' + renderGoalPhotoPreviewHtml() + '</div>' +
+                '</div>' +
+
+                '<div><label class="block text-[11px] text-muted mb-1">Заметка</label><input id="gm-note" type="text" value="' + escHtml(g ? g.note : '') + '" placeholder="Дополнительные детали..." class="w-full px-3 py-2 rounded app-surface-elevated text-xs outline-none"></div>' +
+
+                '<div class="pt-2 flex items-center justify-between gap-2">' +
+                (g ? '<button type="button" onclick="deleteGoalById(\'' + g.id + '\')" class="px-3 py-2 rounded app-surface-elevated text-rose-400 font-semibold">Удалить</button>' : '<span></span>') +
+                '<div class="flex gap-2">' +
+                '<button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded app-surface-elevated hover-chip font-semibold">Отмена</button>' +
+                '<button type="button" onclick="saveGoalFromModal(\'' + (g ? g.id : '') + '\')" class="px-4 py-2 btn-accent font-bold">Сохранить</button>' +
+                '</div></div></div>';
+
+            openModal(g ? 'Редактирование цели' : 'Новая цель в копилку', html);
+        };
+
+        function renderGoalPhotoPreviewHtml() {
+            if (!__goalPhotoDraft) {
+                return '<span class="text-[11px] text-muted">Фото не выбрано</span>';
+            }
+            return '<img src="' + __goalPhotoDraft + '" alt="Цель" class="w-16 h-16 object-cover rounded">' +
+                '<button type="button" onclick="clearGoalPhotoDraft()" class="px-2.5 py-1 rounded app-surface hover-chip text-[11px] text-rose-400">Удалить фото</button>';
+        }
+
+        window.onGoalPlaceChange = function(val) {
+            var wrap = document.getElementById('gm-custom-place-wrap');
+            if (wrap) wrap.classList.toggle('hidden', val !== 'Свой вариант');
+        };
+
+        window.onGoalPhotoUpload = function(ev) {
+            var file = ev && ev.target && ev.target.files && ev.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var img = new Image();
+                img.onload = function() {
+                    var maxSide = 640;
+                    var w = img.width;
+                    var h = img.height;
+                    if (w > maxSide || h > maxSide) {
+                        if (w >= h) {
+                            h = Math.round((h * maxSide) / w);
+                            w = maxSide;
+                        } else {
+                            w = Math.round((w * maxSide) / h);
+                            h = maxSide;
+                        }
+                    }
+                    var canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    var ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    __goalPhotoDraft = canvas.toDataURL('image/jpeg', 0.82);
+                    var prev = document.getElementById('gm-photo-preview');
+                    if (prev) prev.innerHTML = renderGoalPhotoPreviewHtml();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearGoalPhotoDraft = function() {
+            __goalPhotoDraft = '';
+            var prev = document.getElementById('gm-photo-preview');
+            if (prev) prev.innerHTML = renderGoalPhotoPreviewHtml();
+        };
+
+        window.saveGoalFromModal = function(existingId) {
+            var title = (document.getElementById('gm-title').value || '').trim();
+            if (!title) {
+                showToast('Введите название цели');
+                return;
+            }
+            var placeSel = document.getElementById('gm-place').value;
+            var customInp = document.getElementById('gm-custom-place');
+            var storagePlace = placeSel === 'Свой вариант'
+                ? ((customInp && customInp.value || '').trim() || 'Свой вариант')
+                : placeSel;
+
+            var rec = {
+                id: existingId || uid('goal'),
+                title: title,
+                targetAmount: Math.max(1, Number(document.getElementById('gm-target').value) || 1000),
+                currentAmount: Math.max(0, Number(document.getElementById('gm-current').value) || 0),
+                storagePlace: storagePlace,
+                photoData: __goalPhotoDraft || '',
+                deadline: document.getElementById('gm-deadline').value || '',
+                note: (document.getElementById('gm-note').value || '').trim()
+            };
+
+            var idx = (state.goals || []).findIndex(function(g) { return g.id === rec.id; });
+            if (idx !== -1) state.goals[idx] = rec;
+            else state.goals.push(rec);
+
+            __goalPhotoDraft = '';
+            closeModal();
+            saveState(true);
+            showToast('Цель сохранена');
+        };
+
+        window.topUpGoalQuick = function(goalId, addSum) {
+            var idx = (state.goals || []).findIndex(function(g) { return g.id === goalId; });
+            if (idx === -1) return;
+            state.goals[idx].currentAmount = (Number(state.goals[idx].currentAmount) || 0) + Number(addSum);
+            saveState(true);
+            showToast('Пополнено на ' + formatMoney(addSum));
+        };
+
+        window.deleteGoalById = function(goalId) {
+            state.goals = (state.goals || []).filter(function(g) { return g.id !== goalId; });
+            closeModal();
+            saveState(true);
+            showToast('Цель удалена');
+        };
+
+        function renderPiggyView() {
+            var goals = state.goals || [];
+            var totalSaved = goals.reduce(function(a, g) { return a + (Number(g.currentAmount) || 0); }, 0);
+            var totalTarget = goals.reduce(function(a, g) { return a + (Number(g.targetAmount) || 0); }, 0);
+
+            var cardsHtml = goals.map(function(g) {
+                var pct = g.targetAmount > 0 ? Math.min(100, Math.round((g.currentAmount / g.targetAmount) * 100)) : 0;
+                return '<div class="p-4 app-surface space-y-3 flex flex-col justify-between">' +
+                    '<div class="space-y-2.5">' +
+                    (g.photoData ? '<img src="' + g.photoData + '" alt="' + escHtml(g.title) + '" class="w-full h-36 object-cover rounded">' : '') +
+                    '<div class="flex items-start justify-between gap-2">' +
+                    '<div><h3 class="text-sm font-bold">' + escHtml(g.title) + '</h3>' +
+                    '<div class="text-[11px] text-muted">Место хранения: <span class="text-main font-medium">' + escHtml(g.storagePlace || 'Не указано') + '</span></div></div>' +
+                    '<button type="button" onclick="openGoalModal(\'' + g.id + '\')" class="text-xs text-muted hover:text-main px-1.5 py-0.5">✎</button>' +
+                    '</div>' +
+                    (g.note ? '<div class="text-xs text-muted">' + escHtml(g.note) + '</div>' : '') +
+                    '<div class="space-y-1">' +
+                    '<div class="flex items-center justify-between text-xs"><span class="font-bold text-blue-400">' + formatMoney(g.currentAmount) + ' / ' + formatMoney(g.targetAmount) + '</span><span class="font-bold">' + pct + '%</span></div>' +
+                    '<div class="w-full h-2 rounded bg-slate-800 overflow-hidden"><div class="h-full bg-blue-500" style="width:' + pct + '%"></div></div>' +
+                    '</div></div>' +
+
+                    '<div class="flex items-center gap-1.5 pt-2 border-t border-subtle">' +
+                    '<button type="button" onclick="topUpGoalQuick(\'' + g.id + '\', 1000)" class="flex-1 py-1.5 rounded app-surface-elevated hover-chip text-xs font-semibold">+1 000</button>' +
+                    '<button type="button" onclick="topUpGoalQuick(\'' + g.id + '\', 5000)" class="flex-1 py-1.5 rounded app-surface-elevated hover-chip text-xs font-semibold">+5 000</button>' +
+                    '</div></div>';
+            }).join('');
+
+            return '<div class="space-y-4">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div><h1 class="text-lg font-bold">Копилка</h1><p class="text-xs text-muted">Накоплено ' + formatMoney(totalSaved) + ' из ' + formatMoney(totalTarget) + '</p></div>' +
+                '<button type="button" onclick="openGoalModal(null)" class="px-3 py-1.5 btn-accent text-xs font-bold">+ Новая цель</button>' +
+                '</div>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' +
+                (cardsHtml || '<div class="p-8 text-center text-xs text-muted app-surface col-span-full">Целей в копилке пока нет</div>') +
+                '</div></div>';
+        }
+
+        function renderAll() {
+            applyThemeAndFont();
+            renderNavigation();
+
+            var main = document.getElementById('app-main');
+            if (!main) return;
+
+            var view = state.activeView || 'overview';
+            if (view === 'calendar') main.innerHTML = renderCalendarView();
+            else if (view === 'shifts') main.innerHTML = renderShiftsView();
+            else if (view === 'plans') main.innerHTML = renderPlansView();
+            else if (view === 'inbox') main.innerHTML = renderInboxView();
+            else if (view === 'projects') main.innerHTML = renderProjectsView();
+            else if (view === 'finance') main.innerHTML = renderFinanceView();
+            else if (view === 'piggy') main.innerHTML = renderPiggyView();
+            else main.innerHTML = renderOverviewView();
+        }
+
+        document.addEventListener('click', function(e) {
+            var dd = document.getElementById('notifications-dropdown');
+            var bell = document.getElementById('bell-btn');
+            if (dd && !dd.classList.contains('hidden')) {
+                if (!dd.contains(e.target) && (!bell || !bell.contains(e.target))) {
+                    dd.classList.add('hidden');
+                }
+            }
+            var sDd = document.getElementById('global-search-dropdown');
+            var sInp = document.getElementById('global-search-input');
+            if (sDd && !sDd.classList.contains('hidden')) {
+                if (!sDd.contains(e.target) && (!sInp || !sInp.contains(e.target))) {
+                    sDd.classList.add('hidden');
+                }
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeNotificationsDropdown();
+                closeGlobalSearchDropdown();
+                closeMobileDrawer();
+                closeSettingsModal();
+                closeModal();
+            } else if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+                var inp = document.getElementById('global-search-input');
+                if (inp) {
+                    e.preventDefault();
+                    inp.focus();
+                }
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', function() {
+            renderAll();
+        });
+    </script>
+</body>
+</html>
